@@ -36,28 +36,52 @@ LETTER_SCORES = {
     'Ю': 8,
     'Я': 3
 }
-all_scores = []
+
 
 def get_random_letter():
     return random.choice(list(LETTER_SCORES.keys()))
 
 
+def calculate_score(word):
+    total_score = 0
+    for letter in word:
+        total_score += LETTER_SCORES.get(letter.upper(), 0)
+    return total_score
+
+
 def get_word_with_letter():
+    random_letter = get_random_letter()
+    print(f"Начальная буква: {random_letter}")
+
+    print("Игрок 1")
     while True:
-        random_letter = get_random_letter()
-        def calculate_score(word):
-            all_scores = {'one': 1, 'two': 2, 'three': 3, 'four': 4}
-            while True:
-                word = input(f"Введите слово на букву '{random_letter}': ").upper()
-                if word[0] == random_letter:
-                    break
-                    # print("Условная канструкция сработала")
-                elif word[0] != random_letter:
-                    print(f"Слово должно начинатся на '{random_letter}'. Попробуйте снова.")
-                # for letter in word:
-                #     scores = LETTER_SCORES.get(letter.upper(), 0)
-                #     all_scores.append(scores)
-            
+        word_1 = input(f"Введите слово на букву '{random_letter}': ").upper()
+        if word_1 and word_1[0] == random_letter:
+            break
+        else:
+            print(f"Слово должно начинаться на '{random_letter}'. Попробуйте снова.")
+
+    print("Игрок 2")
+    while True:
+        word_2 = input(f"Введите слово на букву '{random_letter}': ").upper()
+        if word_2 and word_2[0] == random_letter:
+            break
+        else:
+            print(f"Слово должно начинаться на '{random_letter}'. Попробуйте снова.")
+
+    score_1 = calculate_score(word_1)
+    score_2 = calculate_score(word_2)
+
+    print(f"Игрок 1 ввел слово '{word_1}' и набрал {score_1} очков.")
+    print(f"Игрок 2 ввел слово '{word_2}' и набрал {score_2} очков.")
+
+    if score_1 > score_2:
+        print("Игрок 1 победил!")
+    elif score_2 > score_1:
+        print("Игрок 2 победил!")
+    else:
+        print("Ничья!")
+
 
 def main():
     get_word_with_letter()
