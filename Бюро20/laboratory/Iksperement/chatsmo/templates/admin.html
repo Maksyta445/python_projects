@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<title>ChatSMO — Админ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f0f1a; color: #eee; padding: 30px; min-height: 100vh; }
+  h1 { margin-bottom: 20px; background: linear-gradient(90deg, #a78bfa, #60a5fa); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+  .top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; gap: 15px; flex-wrap: wrap; }
+  .search { flex: 1; min-width: 250px; max-width: 400px; padding: 10px 14px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.15); border-radius: 10px; color: #eee; font-size: 14px; }
+  .search:focus { outline: none; border-color: #a78bfa; }
+  .btn { padding: 10px 16px; border: none; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 600; transition: .2s; }
+  .btn-back { background: rgba(255,255,255,0.06); color: #ccc; border: 1px solid rgba(255,255,255,0.15); }
+  .btn-back:hover { background: rgba(255,255,255,0.1); }
+  .stats { display: flex; gap: 15px; margin-bottom: 20px; flex-wrap: wrap; }
+  .stat { background: rgba(124,58,237,0.15); border: 1px solid rgba(124,58,237,0.3); border-radius: 10px; padding: 12px 20px; min-width: 120px; }
+  .stat .n { font-size: 24px; font-weight: 700; color: #a78bfa; }
+  .stat .l { font-size: 12px; color: #999; margin-top: 2px; }
+  table { width: 100%; background: #16161f; border-radius: 12px; overflow: hidden; border-collapse: collapse; }
+  thead { background: rgba(124,58,237,0.2); }
+  th, td { padding: 12px 15px; text-align: left; font-size: 14px; border-bottom: 1px solid rgba(255,255,255,0.05); }
+  th { font-weight: 600; color: #a78bfa; font-size: 13px; text-transform: uppercase; letter-spacing: 0.5px; }
+  tr:hover { background: rgba(255,255,255,0.03); }
+  .role { padding: 3px 8px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  .role.admin { background: rgba(251,191,36,0.2); color: #fbbf24; }
+  .role.user { background: rgba(255,255,255,0.08); color: #999; }
+  .banned { color: #f87171; font-weight: 600; font-size: 12px; }
+  .ok { color: #22c55e; font-size: 12px; }
+  .actions { display: flex; gap: 5px; }
+  .actions button { padding: 5px 10px; font-size: 12px; border: none; border-radius: 6px; cursor: pointer; color: #fff; }
+  .b-ban { background: #f59e0b; }
+  .b-role { background: #7c3aed; }
+  .b-del { background: #dc2626; }
+  .actions button:hover { filter: brightness(1.15); }
+  .empty { text-align: center; padding: 40px; color: #666; }
+  .error { color: #f87171; padding: 20px; text-align: center; }
+</style>
+</head>
+<body>
+
+<div class="top">
+  <h1>🛡️ ChatSMO — Админ-панель</h1>
+  <div>
+    <button class="btn btn-back" onclick="location.href='/'">← Назад в чат</button>
+    <button class="btn btn-back" onclick="logout()">Выйти</button>
+  </div>
+</div>
+
+<div class="stats" id="stats"></div>
+
+<div style="margin-bottom: 15px;">
+  <input class="search" id="searchInput" placeholder="🔍 Поиск по логину или email..." oninput="filterTable()">
+</div>
+
+<table>
+  <thead>
+    <tr>
+      <th>ID</th><th>Логин</th><th>Email</th><th>Роль</th>
+      <th>Статус</th><th>Регистрация</th><th>Чатов</th><th>Сообщений</th><th>Действия</th>
+    </tr>
+  </thead>
+  <tbody id="usersTable">
+    <tr><td colspan="9" class="empty">Загрузка...</td></tr>
+  </tbody>
+</table>
+
+<script>
+const token = localStorage.getItem('chatsmo_token') || '';
+let allUsers = [];
+
+async function loadUsers() {
+  try {
+    const r = await fetch('/api/admin/users', {
+      headers: {'Authorization': 'Bearer ' + token}
+    });
+    if (r.status === 403) {
+      document.getElementById('usersTable').innerHTML =
+        '<tr><td colspan="9" class="error">❌ Доступ только для администратора</td></tr>';
+      return;
+    }
+    if (r.status === 401) {
+      location.href = '/';
+      return;
+    }
+    const d = await r.json();
+    allUsers = d.users || [];
+    renderStats();
+    renderTable(allUsers);
+  } catch (e) {
+    document.getElementById('usersTable').innerHTML =
+      '<tr><td colspan="9" class="error">❌ Ошибка загрузки: ' + e.message + '</td></tr>';
+  }
+}
+
+function renderStats() {
+  const total = allUsers.length;
+  const admins = allUsers.filter(u => u.role === 'admin').length;
+  const banned = allUsers.filter(u => u.is_banned).length;
+  const chats = allUsers.reduce((s, u) => s + u.chats, 0);
+  const msgs = allUsers.reduce((s, u) => s + u.messages, 0);
+  document.getElementById('stats').innerHTML = `
+    <div class="stat"><div class="n">${total}</div><div class="l">👥 Юзеров</div></div>
+    <div class="stat"><div class="n">${admins}</div><div class="l">👑 Админов</div></div>
+    <div class="stat"><div class="n">${banned}</div><div class="l">🚫 Забанено</div></div>
+    <div class="stat"><div class="n">${chats}</div><div class="l">💬 Чатов</div></div>
+    <div class="stat"><div class="n">${msgs}</div><div class="l">✉️ Сообщений</div></div>
+  `;
+}
+
+function renderTable(users) {
+  const tbody = document.getElementById('usersTable');
+  if (users.length === 0) {
+    tbody.innerHTML = '<tr><td colspan="9" class="empty">Пусто</td></tr>';
+    return;
+  }
+  tbody.innerHTML = users.map(u => `
+    <tr>
+      <td>${u.id}</td>
+      <td><b>${escapeHtml(u.username)}</b></td>
+      <td>${escapeHtml(u.email)}</td>
+      <td><span class="role ${u.role}">${u.role === 'admin' ? '👑 admin' : '👤 user'}</span></td>
+      <td>${u.is_banned ? '<span class="banned">🚫 Забанен</span>' : '<span class="ok">✅ Активен</span>'}</td>
+      <td>${u.created_at}</td>
+      <td>${u.chats}</td>
+      <td>${u.messages}</td>
+      <td>
+        <div class="actions">
+          <button class="b-ban" onclick="toggleBan(${u.id})">${u.is_banned ? '✅' : '🚫'}</button>
+          <button class="b-role" onclick="toggleRole(${u.id})">${u.role === 'admin' ? '👤' : '👑'}</button>
+          <button class="b-del" onclick="delUser(${u.id}, '${escapeHtml(u.username)}')">🗑</button>
+        </div>
+      </td>
+    </tr>
+  `).join('');
+}
+
+function filterTable() {
+  const q = document.getElementById('searchInput').value.toLowerCase();
+  const filtered = allUsers.filter(u =>
+    u.username.toLowerCase().includes(q) || u.email.toLowerCase().includes(q)
+  );
+  renderTable(filtered);
+}
+
+async function toggleBan(id) {
+  if (!confirm('Изменить статус бана?')) return;
+  await fetch(`/api/admin/users/${id}/ban`, {
+    method: 'POST',
+    headers: {'Authorization': 'Bearer ' + token}
+  });
+  loadUsers();
+}
+
+async function toggleRole(id) {
+  if (!confirm('Изменить роль пользователя?')) return;
+  await fetch(`/api/admin/users/${id}/role`, {
+    method: 'POST',
+    headers: {'Authorization': 'Bearer ' + token}
+  });
+  loadUsers();
+}
+
+async function delUser(id, name) {
+  if (!confirm(`Удалить пользователя "${name}"? Это удалит все его чаты и сообщения.`)) return;
+  await fetch(`/api/admin/users/${id}`, {
+    method: 'DELETE',
+    headers: {'Authorization': 'Bearer ' + token}
+  });
+  loadUsers();
+}
+
+function logout() {
+  localStorage.removeItem('chatsmo_token');
+  localStorage.removeItem('chatsmo_user');
+  location.href = '/';
+}
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+loadUsers();
+</script>
+</body>
+</html>
