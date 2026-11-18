@@ -1,157 +1,92 @@
+/* ================= СТИЛИ ================= */
 * { box-sizing: border-box; margin: 0; padding: 0; }
 :root {
-  --bg: #eaf4ff;
-  --panel: #ffffff;
-  --accent: #1e88e5;
-  --accent2: #64b5f6;
-  --text: #0d47a1;
-  --btn: #e3f2fd;
-  --btn-h: #bbdefb;
-  --danger: #ef5350;
+  --bg: #eaf4ff; --panel: #ffffff; --accent: #1e88e5; --accent2: #64b5f6;
+  --text: #0d47a1; --btn: #e3f2fd; --btn-h: #bbdefb;
+  --danger: #ef5350; --success: #2e7d32;
   --shadow: 0 4px 20px rgba(30,136,229,.12);
 }
 body {
   font-family: 'Segoe UI', system-ui, sans-serif;
   background: linear-gradient(160deg, #eaf4ff 0%, #d9ecff 100%);
-  color: var(--text);
-  min-height: 100vh;
-  padding-bottom: 40px;
+  color: var(--text); min-height: 100vh; padding-bottom: 40px;
+  scroll-behavior: smooth;
 }
 header {
   background: linear-gradient(135deg, #1e88e5, #42a5f5);
-  color: white;
-  text-align: center;
-  padding: 28px 16px;
-  box-shadow: var(--shadow);
+  color: white; text-align: center; padding: 24px 16px; box-shadow: var(--shadow);
 }
-header h1 { font-size: 2rem; letter-spacing: .5px; }
-header h1 span { font-weight: 300; opacity: .85; font-size: 1.3rem; }
-header p { margin-top: 6px; opacity: .9; font-size: .95rem; }
+header h1 { font-size: 1.8rem; letter-spacing: .5px; }
+header h1 span { font-weight: 300; opacity: .85; font-size: 1.2rem; }
+header p { margin-top: 6px; opacity: .9; font-size: .9rem; }
 
+/* Вкладки */
 nav.tabs {
-  display: flex; flex-wrap: wrap; justify-content: center;
-  gap: 6px; padding: 16px;
-  background: transparent;
+  display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; padding: 16px;
 }
-.tab {
-  background: white; color: var(--text);
-  border: none; border-radius: 12px;
-  padding: 10px 18px; font-weight: 600;
-  cursor: pointer; font-size: .95rem;
-  box-shadow: 0 2px 8px rgba(30,136,229,.1);
-  transition: all .2s;
+.tab-btn {
+  background: white; color: var(--text); border: none; border-radius: 12px;
+  padding: 10px 18px; font-weight: 600; cursor: pointer; font-size: .95rem;
+  box-shadow: 0 2px 8px rgba(30,136,229,.1); transition: all .2s;
 }
-.tab:hover { background: var(--btn-h); transform: translateY(-1px); }
-.tab.active { background: var(--accent); color: white; box-shadow: 0 4px 14px rgba(30,136,229,.4); }
+.tab-btn:hover { background: var(--btn-h); transform: translateY(-1px); }
+.tab-btn.active { background: var(--accent); color: white; box-shadow: 0 4px 14px rgba(30,136,229,.4); }
 
-main {
-  max-width: 960px;
-  margin: 0 auto;
-  padding: 0 16px;
-}
+main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .panel { display: none; }
-.panel.active { display: block; animation: fade .25s ease; }
-@keyframes fade { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+.panel.active { display: block; animation: fade .3s ease; }
+@keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
 
 /* Калькулятор */
-.calc-box {
-  background: white; border-radius: 18px;
-  padding: 20px; box-shadow: var(--shadow);
-}
+.calc-box { background: white; border-radius: 18px; padding: 20px; box-shadow: var(--shadow); max-width: 500px; margin: 0 auto; }
 #expr {
-  width: 100%; font-size: 1.6rem; padding: 14px;
-  border: 2px solid var(--btn-h); border-radius: 12px;
-  background: #f8fbff; color: var(--text);
-  font-family: 'Consolas', monospace; text-align: right;
-  outline: none; transition: border-color .2s;
+  width: 100%; font-size: 1.5rem; padding: 14px; border: 2px solid var(--btn-h);
+  border-radius: 12px; background: #f8fbff; color: var(--text);
+  font-family: 'Consolas', monospace; text-align: right; outline: none;
 }
 #expr:focus { border-color: var(--accent); }
-.result {
-  text-align: right; font-family: 'Consolas', monospace;
-  font-size: 1.3rem; font-weight: 700; color: var(--accent);
-  padding: 10px 4px; min-height: 1.6em;
-}
-.keys {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 8px;
-  margin-top: 8px;
-}
+.result { text-align: right; font-family: 'Consolas', monospace; font-size: 1.2rem; font-weight: 700; color: var(--accent); padding: 10px 4px; min-height: 1.6em; }
+
+/* Сетка кнопок калькулятора */
+.keys { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
 .keys button {
-  background: var(--btn); color: var(--text);
-  border: none; border-radius: 10px;
-  padding: 16px 0; font-size: 1.05rem; font-weight: 600;
-  cursor: pointer; transition: all .15s;
+  background: var(--btn); color: var(--text); border: none; border-radius: 10px;
+  padding: 15px 0; font-size: 1.1rem; font-weight: 600; cursor: pointer; transition: all .15s;
 }
 .keys button:hover { background: var(--btn-h); }
 .keys button:active { transform: scale(.96); }
 .keys .eq { background: var(--accent); color: white; }
 .keys .eq:hover { background: #1976d2; }
 .keys .danger { color: var(--danger); }
-.hint { text-align: center; margin-top: 12px; font-size: .85rem; color: #5c6bc0; }
-.hint code { background: var(--btn); padding: 2px 6px; border-radius: 4px; }
+.keys .func { font-size: 0.9rem; background: #d6eaff; } /* Цвет для инженерных кнопок */
 
-/* Карточки */
-.card {
-  background: white; border-radius: 16px;
-  padding: 18px 20px; margin-bottom: 14px;
-  box-shadow: var(--shadow);
-}
-.card h3 {
-  color: var(--accent); font-size: 1rem;
-  margin-bottom: 12px; font-weight: 700;
-}
-.row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 10px; }
-.row label {
-  display: flex; align-items: center; gap: 6px;
-  font-size: .95rem; font-weight: 600; color: var(--text);
-}
-.row label.grow { flex: 1; }
+/* Карточки задач */
+.grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
+.card { background: white; border-radius: 16px; padding: 18px; box-shadow: var(--shadow); display: flex; flex-direction: column; }
+.card h3 { color: var(--accent); font-size: 1rem; margin-bottom: 12px; border-bottom: 2px solid var(--btn); padding-bottom: 6px; }
+.row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 10px; align-items: flex-end; }
+.row label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 600; color: #5c6bc0; flex: 1; }
 .row input {
-  width: 80px; padding: 8px 10px;
-  border: 2px solid var(--btn-h); border-radius: 8px;
-  background: #f8fbff; font-family: 'Consolas', monospace;
-  font-size: .95rem; color: var(--text); outline: none;
-  transition: border-color .2s;
+  padding: 8px 10px; border: 2px solid var(--btn-h); border-radius: 8px;
+  background: #f8fbff; font-family: 'Consolas', monospace; font-size: .95rem;
+  color: var(--text); outline: none; width: 100%; margin-top: 4px;
 }
-.row label.grow input { width: 100%; }
 .row input:focus { border-color: var(--accent); }
-
 .btn {
-  background: var(--accent); color: white;
-  border: none; border-radius: 10px;
-  padding: 10px 22px; font-size: .95rem; font-weight: 700;
-  cursor: pointer; transition: all .2s;
-  box-shadow: 0 3px 10px rgba(30,136,229,.3);
+  background: var(--accent); color: white; border: none; border-radius: 10px;
+  padding: 10px 20px; font-size: .9rem; font-weight: 700; cursor: pointer;
+  transition: all .2s; width: 100%; margin-top: auto;
 }
-.btn:hover { background: #1976d2; transform: translateY(-1px); }
-.btn:active { transform: translateY(0); }
+.btn:hover { background: #1976d2; }
+.btn-alt { background: var(--accent2); color: var(--text); margin-top: 5px; }
+.btn-alt:hover { background: #42a5f5; color: white; }
 
 .output {
-  background: #f8fbff; border: 2px dashed var(--btn-h);
-  border-radius: 12px; padding: 16px;
-  font-family: 'Consolas', monospace;
-  font-size: 1rem; color: var(--text);
-  white-space: pre-wrap; min-height: 60px;
-  margin-top: 12px;
+  background: #f8fbff; border: 2px dashed var(--btn-h); border-radius: 10px;
+  padding: 12px; font-family: 'Consolas', monospace; font-size: .95rem;
+  color: var(--text); white-space: pre-wrap; margin-top: 12px; min-height: 50px;
 }
 
 /* График */
-#canvas {
-  width: 100%; height: auto; display: block;
-  margin-top: 16px; border-radius: 12px;
-  background: white; border: 2px solid var(--btn-h);
-}
-
-footer {
-  text-align: center; margin-top: 30px;
-  color: #5c6bc0; font-size: .85rem;
-}
-
-@media (max-width: 500px) {
-  header h1 { font-size: 1.4rem; }
-  header h1 span { display: block; font-size: 1rem; margin-top: 4px; }
-  .keys button { padding: 12px 0; font-size: .9rem; }
-  .row label { flex: 1 1 100%; }
-  .row input { width: 100%; }
-}
+#canvas { width: 100%; height: auto; display: block; margin-top: 16px; border-radius: 12px; background: white; border: 2px solid var(--btn-h); }
+footer { text-align: center; margin-top: 30px; color: #5c6bc0; font-size: .85rem; }
