@@ -76,29 +76,22 @@ function safeEval(raw) {
   return fn(...Object.values(scope));
 }
 
-// ============ РЕШАТЕЛЬ УРАВНЕНИЙ (ФИНАЛЬНЫЙ) ============
+// ============ РЕШАТЕЛЬ УРАВНЕНИЙ ============
 const solveEquationSteps = () => {
   let eq = document.getElementById('eq_input').value.replace(/\s+/g, '').replace(/,/g, '.').toLowerCase();
   if (!eq.includes('=')) throw new Error('Нет знака =');
   
   let [left, right] = eq.split('=');
   
-  // Предобработка дробей вида x/2 -> 0.5x
   const preprocess = (str) => {
-    // Ищем шаблон число/число
-    let res = str.replace(/(\d+)\/(\d+)/g, (match, p1, p2) => {
-      return (parseFloat(p1) / parseFloat(p2)).toString();
-    });
-    return res;
+    return str.replace(/(\d+)\/(\d+)/g, (match, p1, p2) => (parseFloat(p1) / parseFloat(p2)).toString());
   };
-
   left = preprocess(left);
   right = preprocess(right);
 
   const getCoefs = (str) => {
     let a = 0, c = 0;
     let match;
-    // x^2
     const rx2 = /([+-]?\d*\.?\d*)x\^2/g;
     while ((match = rx2.exec(str)) !== null) {
       let coef = match[1];
@@ -108,8 +101,6 @@ const solveEquationSteps = () => {
       a += coef;
     }
     let rest = str.replace(/([+-]?\d*\.?\d*)x\^2/g, '');
-    
-    // x
     const rx1 = /([+-]?\d*\.?\d*)x(?!\^)/g;
     while ((match = rx1.exec(rest)) !== null) {
       let coef = match[1];
@@ -119,8 +110,6 @@ const solveEquationSteps = () => {
       c += coef; 
     }
     rest = rest.replace(/([+-]?\d*\.?\d*)x(?!\^)/g, '');
-    
-    // числа
     let b = 0;
     const rx0 = /([+-]?\d*\.?\d+)/g;
     while ((match = rx0.exec(rest)) !== null) {
@@ -132,7 +121,6 @@ const solveEquationSteps = () => {
   let L = getCoefs(left);
   let R = getCoefs(right);
 
-  // Функция для красивого вывода выражения (только x или только число)
   const formatPart = (coefX, coefNum, isXOnly) => {
     let parts = [];
     if (isXOnly) {
@@ -147,7 +135,6 @@ const solveEquationSteps = () => {
   let out = `Исходное уравнение:\n${left} = ${right}\n\n`;
 
   if (L.a !== 0 || R.a !== 0) {
-    // Квадратное уравнение
     let a = L.a - R.a, b = L.b - R.b, c = L.c - R.c;
     out += `1. Перенесём все слагаемые в левую часть:\n${fmt(a)}x² ${b >= 0 ? '+' : '-'} ${fmt(Math.abs(b))}x ${c >= 0 ? '+' : '-'} ${fmt(Math.abs(c))} = 0\n\n`;
     const D = b*b - 4*a*c;
@@ -156,49 +143,32 @@ const solveEquationSteps = () => {
     else if (D === 0) out += `3. D = 0, один корень:\nx = -b / 2a = ${fmt(-b/(2*a))}`;
     else out += `3. D < 0, действительных корней нет.`;
   } else {
-    // Линейное уравнение
     if (L.b === R.b) {
       out += L.c === R.c ? "Ответ: Бесконечно много решений (x — любое)" : "Ответ: Нет решений (корней нет)";
     } else {
       let step = 1;
-      let xLeft, xRight, numLeft, numRight, xCoef, numVal;
-      let sideXStr, sideNumStr;
-
-      // Решаем, куда переносить x (чтобы слева был положительный коэффициент)
+      let xCoef, numVal;
       if (L.b >= R.b) {
-        // Оставляем x слева, числа переносим вправо
-        xLeft = L.b; xRight = R.b;
-        numLeft = L.c; numRight = R.c;
-        
         xCoef = L.b - R.b;
         numVal = R.c - L.c;
-        
         let signX = R.b > 0 ? '-' : '+';
         let valX = Math.abs(R.b);
         let signNum = L.c > 0 ? '-' : '+';
         let valNum = Math.abs(L.c);
-
         out += `${step++}. Слева x больше. Оставим x слева, а числа перенесём вправо (сменим знаки):\n`;
         out += `${formatPart(L.b, 0, true)} ${R.b !== 0 ? signX + ' ' + formatPart(valX, 0, true) : ''} = ${formatPart(0, R.c, false)} ${L.c !== 0 ? signNum + ' ' + formatPart(0, valNum, false) : ''}\n\n`;
         out += `${step++}. Приведём подобные:\n${xCoef}x = ${fmt(numVal)}\n\n`;
       } else {
-        // Слева x меньше, переносим вправо (чтобы там был положительный x)
-        xLeft = L.b; xRight = R.b;
-        numLeft = L.c; numRight = R.c;
-        
         xCoef = R.b - L.b;
         numVal = L.c - R.c;
-
         let signX = L.b > 0 ? '-' : '+';
         let valX = Math.abs(L.b);
         let signNum = R.c > 0 ? '-' : '+';
         let valNum = Math.abs(R.c);
-
         out += `${step++}. Слева x меньше. Перенесём x вправо, а числа влево (сменим знаки):\n`;
         out += `${formatPart(0, L.c, false)} ${R.c !== 0 ? signNum + ' ' + formatPart(0, valNum, false) : ''} = ${formatPart(R.b, 0, true)} ${L.b !== 0 ? signX + ' ' + formatPart(valX, 0, true) : ''}\n\n`;
         out += `${step++}. Приведём подобные:\n${fmt(numVal)} = ${xCoef}x\n\n`;
       }
-      
       out += `${step++}. Разделим обе части на ${xCoef}:\nx = ${fmt(numVal)} / ${xCoef}\nx = ${fmt(numVal / xCoef)}`;
     }
   }

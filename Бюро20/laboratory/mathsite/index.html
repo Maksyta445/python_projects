@@ -228,112 +228,259 @@
     </div>
   </section>
 
-  <!-- СПРАВОЧНИК ФОРМУЛ -->
+  <!-- СПРАВОЧНИК ФОРМУЛ (ОГРОМНЫЙ) -->
   <section class="panel" id="formulas">
     <div class="row" style="max-width: 600px; margin: 0 auto 20px;">
-      <label style="flex:1">🔍 Поиск по формулам <input type="text" id="formula_search" placeholder="Например: Пифагор, sin, процент" oninput="filterFormulas()"></label>
+      <label style="flex:1">🔍 Поиск по формулам <input type="text" id="formula_search" placeholder="Например: cos, синус, Пифагор, логарифм..." oninput="filterFormulas()"></label>
     </div>
+    
     <div class="grid-cards" id="formula_grid">
-      <div class="card formula-card"><h3>Проценты (5-6 класс)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        p% от A = A · p / 100<br>
-        A от B = (A / B) · 100%<br>
-        Изменение = ((B - A) / A) · 100%
-      </div></div>
-      <div class="card formula-card"><h3>Сокращённое умножение</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        (a+b)² = a² + 2ab + b²<br>
-        (a-b)² = a² - 2ab + b²<br>
-        a² - b² = (a-b)(a+b)<br>
-        (a+b)³ = a³ + 3a²b + 3ab² + b³<br>
-        a³ + b³ = (a+b)(a² - ab + b²)<br>
-        a³ - b³ = (a-b)(a² + ab + b²)
-      </div></div>
-      <div class="card formula-card"><h3>Свойства степеней и корней</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        aᵐ · aⁿ = aᵐ⁺ⁿ<br>
-        aᵐ / aⁿ = aᵐ⁻ⁿ<br>
-        (aᵐ)ⁿ = aᵐⁿ<br>
-        a⁻ⁿ = 1 / aⁿ<br>
-        a^(m/n) = ⁿ√(aᵐ)<br>
-        √(ab) = √a · √b
-      </div></div>
-      <div class="card formula-card"><h3>Квадратные уравнения</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        ax² + bx + c = 0<br>
-        D = b² - 4ac<br>
-        x = (-b ± √D) / 2a<br>
-        Виета: x₁+x₂ = -b/a, x₁x₂ = c/a
-      </div></div>
-      <div class="card formula-card"><h3>Логарифмы</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        log_a(xy) = log_a(x) + log_a(y)<br>
-        log_a(x/y) = log_a(x) - log_a(y)<br>
-        log_a(xⁿ) = n · log_a(x)<br>
-        log_a(b) = 1 / log_b(a)<br>
-        a^(log_a(b)) = b
-      </div></div>
-      <div class="card formula-card"><h3>Тригонометрия (база)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        sin²α + cos²α = 1<br>
-        tg α = sin α / cos α<br>
-        1 + tg²α = 1 / cos²α<br>
-        tg α · ctg α = 1
-      </div></div>
-      <div class="card formula-card"><h3>Тригонометрия (сложение)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        sin(α±β) = sinα·cosβ ± cosα·sinβ<br>
-        cos(α±β) = cosα·cosβ ∓ sinα·sinβ<br>
-        sin(2α) = 2sinα·cosα<br>
-        cos(2α) = cos²α - sin²α
-      </div></div>
-      <div class="card formula-card"><h3>Планиметрия (треугольник)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        S = ½ · a · h<br>
-        S = ½ · a · b · sin γ<br>
-        c² = a² + b² - 2ab·cos γ<br>
-        a/sin α = b/sin β = c/sin γ<br>
-        Герон: S = √(p(p-a)(p-b)(p-c))
-      </div></div>
-      <div class="card formula-card"><h3>Планиметрия (окружность и др)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        Круг: S = πR², C = 2πR<br>
-        Сектор: S = πR²α/360°<br>
-        Трапеция: S = ((a+b)/2) · h<br>
-        Параллелограмм: S = a·h
-      </div></div>
-      <div class="card formula-card"><h3>Стереометрия</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        Шар: V = 4/3·πR³, S = 4πR²<br>
-        Цилиндр: V = πR²h, S = 2πR(R+h)<br>
-        Конус: V = 1/3·πR²h<br>
-        Пирамида: V = 1/3·S_осн·h<br>
-        Параллелепипед: V = a·b·c
-      </div></div>
-      <div class="card formula-card"><h3>Производные</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        (xⁿ)' = n·xⁿ⁻¹<br>
-        (sin x)' = cos x<br>
-        (cos x)' = -sin x<br>
-        (eˣ)' = eˣ<br>
-        (ln x)' = 1/x<br>
-        (uv)' = u'v + uv'
-      </div></div>
-      <div class="card formula-card"><h3>Интегралы</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        ∫ xⁿ dx = xⁿ⁺¹ / (n+1) + C<br>
-        ∫ sin x dx = -cos x + C<br>
-        ∫ cos x dx = sin x + C<br>
-        ∫ eˣ dx = eˣ + C<br>
-        ∫ 1/x dx = ln|x| + C
-      </div></div>
-      <div class="card formula-card"><h3>Физика (Механика)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        v = S / t (скорость)<br>
-        ρ = m / V (плотность)<br>
-        F = m · g (сила тяжести)<br>
-        p = F / S (давление)<br>
-        F_арх = ρ_ж · g · V (Архимед)
-      </div></div>
-      <div class="card formula-card"><h3>Физика (Электричество)</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        I = U / R (Закон Ома)<br>
-        P = U · I (мощность)<br>
-        Q = I²Rt (Джоуль-Ленц)<br>
-        F = k · (q₁q₂) / r² (Кулон)
-      </div></div>
-      <div class="card formula-card"><h3>Химия</h3><div class="output" style="border:none; background:transparent; padding:0;">
-        n = m / M (кол-во вещества)<br>
-        C = n / V (концентрация)<br>
-        V_m = 22.4 л/моль (при н.у.)<br>
-        ω = (m_в-ва / m_р-ра) · 100%
-      </div></div>
+      
+      <!-- 5-6 КЛАСС -->
+      <div class="card formula-card">
+        <h3>Обыкновенные дроби</h3>
+        <div class="formula-text">
+          <b>Сложение/вычитание:</b> приводим к общему знаменателю.<br>
+          a/b ± c/d = (a·d ± c·b) / (b·d)<br><br>
+          <b>Умножение:</b> a/b · c/d = (a·c) / (b·d)<br>
+          <b>Деление:</b> a/b ÷ c/d = a/b · d/c (переворачиваем вторую дробь).
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Проценты</h3>
+        <div class="formula-text">
+          • Чтобы найти p% от числа A: <b>A · p / 100</b>.<br>
+          • Чтобы найти, сколько % A от B: <b>(A / B) · 100%</b>.<br>
+          • На сколько % изменилось: <b>((B - A) / A) · 100%</b>.
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Пропорции</h3>
+        <div class="formula-text">
+          a / b = c / d.<br>
+          Главное свойство: <b>a · d = b · c</b> (произведение крайних равно произведению средних).
+        </div>
+      </div>
+
+      <!-- АЛГЕБРА -->
+      <div class="card formula-card">
+        <h3>Формулы сокращённого умножения</h3>
+        <div class="formula-text">
+          (a+b)² = a² + 2ab + b²<br>
+          (a-b)² = a² - 2ab + b²<br>
+          a² - b² = (a-b)(a+b)<br>
+          (a+b)³ = a³ + 3a²b + 3ab² + b³<br>
+          a³ + b³ = (a+b)(a² - ab + b²)<br>
+          a³ - b³ = (a-b)(a² + ab + b²)
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Свойства степеней</h3>
+        <div class="formula-text">
+          aᵐ · aⁿ = aᵐ⁺ⁿ<br>
+          aᵐ / aⁿ = aᵐ⁻ⁿ<br>
+          (aᵐ)ⁿ = aᵐⁿ<br>
+          a⁻ⁿ = 1 / aⁿ<br>
+          a⁰ = 1 (при a≠0)<br>
+          (ab)ⁿ = aⁿ · bⁿ
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Свойства корней</h3>
+        <div class="formula-text">
+          √(ab) = √a · √b<br>
+          √(a/b) = √a / √b<br>
+          ⁿ√(aᵐ) = a^(m/n)<br>
+          (√a)² = a (при a ≥ 0).
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Логарифмы</h3>
+        <div class="formula-text">
+          <b>log_a(b) = c</b> означает a^c = b.<br><br>
+          log_a(xy) = log_a(x) + log_a(y)<br>
+          log_a(x/y) = log_a(x) - log_a(y)<br>
+          log_a(xⁿ) = n · log_a(x)<br>
+          log_a(b) = 1 / log_b(a)
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Квадратные уравнения</h3>
+        <div class="formula-text">
+          ax² + bx + c = 0<br>
+          Дискриминант: D = b² - 4ac<br>
+          Если D > 0: x₁,₂ = (-b ± √D) / 2a.<br>
+          Если D = 0: x = -b / 2a.<br>
+          Если D < 0: корней нет.<br><br>
+          <i>Виета (для x²+px+q=0):</i> x₁ + x₂ = -p, x₁·x₂ = q.
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Прогрессии</h3>
+        <div class="formula-text">
+          <b>Арифметическая:</b><br>
+          aₙ = a₁ + d(n-1)<br>
+          Sₙ = (a₁ + aₙ) · n / 2<br><br>
+          <b>Геометрическая:</b><br>
+          bₙ = b₁ · q^(n-1)<br>
+          Sₙ = b₁(qⁿ - 1) / (q - 1).
+        </div>
+      </div>
+
+      <!-- ТРИГОНОМЕТРИЯ -->
+      <div class="card formula-card">
+        <h3>Таблица основных углов</h3>
+        <div class="formula-text">
+          <table>
+            <tr><th>Угол</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
+            <tr><td><b>sin</b></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
+            <tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
+            <tr><td><b>tg</b></td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>∞</td></tr>
+            <tr><td><b>ctg</b></td><td>∞</td><td>√3</td><td>1</td><td>1/√3</td><td>0</td></tr>
+          </table>
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Тригонометрические тождества</h3>
+        <div class="formula-text">
+          sin²α + cos²α = 1<br>
+          tg α = sin α / cos α<br>
+          ctg α = cos α / sin α<br>
+          1 + tg²α = 1 / cos²α<br>
+          1 + ctg²α = 1 / sin²α<br>
+          tg α · ctg α = 1
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Сложение и двойной угол</h3>
+        <div class="formula-text">
+          sin(α±β) = sinα·cosβ ± cosα·sinβ<br>
+          cos(α±β) = cosα·cosβ ∓ sinα·sinβ<br>
+          sin(2α) = 2·sinα·cosα<br>
+          cos(2α) = cos²α - sin²α
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Сумма и произведение</h3>
+        <div class="formula-text">
+          sin α + sin β = 2·sin((α+β)/2)·cos((α-β)/2)<br>
+          sin α - sin β = 2·sin((α-β)/2)·cos((α+β)/2)<br>
+          cos α + cos β = 2·cos((α+β)/2)·cos((α-β)/2)<br>
+          sin α · cos β = ½(sin(α+β) + sin(α-β))
+        </div>
+      </div>
+
+      <!-- ГЕОМЕТРИЯ -->
+      <div class="card formula-card">
+        <h3>Теоремы треугольника</h3>
+        <div class="formula-text">
+          <b>Пифагор:</b> c² = a² + b².<br>
+          <b>Косинусов:</b> c² = a² + b² - 2ab·cos γ.<br>
+          <b>Синусов:</b> a/sin α = b/sin β = c/sin γ = 2R.
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Площади фигур</h3>
+        <div class="formula-text">
+          Треугольник: S = ½ · a · h.<br>
+          Треугольник (Герон): S = √(p(p-a)(p-b)(p-c)).<br>
+          Параллелограмм: S = a · h.<br>
+          Трапеция: S = (a+b)/2 · h.<br>
+          Круг: S = πR².<br>
+          Сектор: S = πR²α/360°.
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Окружность и векторы</h3>
+        <div class="formula-text">
+          Длина окружности: C = 2πR.<br>
+          Длина дуги: l = πRα/180°.<br><br>
+          Вектор: длина |a| = √(x² + y²).<br>
+          Скалярное произведение: a·b = x₁x₂ + y₁y₂.
+        </div>
+      </div>
+
+      <!-- СТЕРЕОМЕТРИЯ -->
+      <div class="card formula-card">
+        <h3>Объёмы и площади поверхности</h3>
+        <div class="formula-text">
+          Шар: V = 4/3·πR³, S = 4πR².<br>
+          Цилиндр: V = πR²h, S_полн = 2πR(R+h).<br>
+          Конус: V = 1/3·πR²h.<br>
+          Пирамида: V = 1/3·S_осн·h.<br>
+          Параллелепипед: V = a·b·c.
+        </div>
+      </div>
+
+      <!-- МАТЕМАТИЧЕСКИЙ АНАЛИЗ -->
+      <div class="card formula-card">
+        <h3>Производные</h3>
+        <div class="formula-text">
+          (xⁿ)' = n·xⁿ⁻¹<br>
+          (sin x)' = cos x<br>
+          (cos x)' = -sin x<br>
+          (eˣ)' = eˣ<br>
+          (ln x)' = 1/x<br><br>
+          Правила: (uv)' = u'v + uv', (u/v)' = (u'v - uv')/v².
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Интегралы</h3>
+        <div class="formula-text">
+          ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C<br>
+          ∫ sin x dx = -cos x + C<br>
+          ∫ cos x dx = sin x + C<br>
+          ∫ eˣ dx = eˣ + C<br>
+          ∫ 1/x dx = ln|x| + C
+        </div>
+      </div>
+
+      <!-- ФИЗИКА -->
+      <div class="card formula-card">
+        <h3>Физика: Механика</h3>
+        <div class="formula-text">
+          v = S / t (скорость)<br>
+          a = (v - v₀) / t (ускорение)<br>
+          F = m · a (2-й закон Ньютона)<br>
+          F_тяж = m · g (g ≈ 9.8)<br>
+          p = F / S (давление)
+        </div>
+      </div>
+
+      <div class="card formula-card">
+        <h3>Физика: Электричество</h3>
+        <div class="formula-text">
+          I = U / R (Закон Ома)<br>
+          P = U · I (мощность тока)<br>
+          Q = I²Rt (Джоуль-Ленц)<br>
+          F = k · (q₁q₂) / r² (Кулон)
+        </div>
+      </div>
+
+      <!-- ХИМИЯ -->
+      <div class="card formula-card">
+        <h3>Химия: Основы</h3>
+        <div class="formula-text">
+          n = m / M (количество вещества)<br>
+          V = n · 22.4 (объём газа при н.у.)<br>
+          ω = (m_вещества / m_раствора) · 100% (масс. доля)<br>
+          C = n / V (молярная концентрация)
+        </div>
+      </div>
+
     </div>
   </section>
 </main>

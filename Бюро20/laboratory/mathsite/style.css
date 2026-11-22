@@ -30,10 +30,13 @@ nav.tabs {
 }
 .tab-btn:hover { color: var(--accent); transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .tab-btn.active { background: var(--accent); color: white; box-shadow: 0 4px 15px rgba(25,118,210,0.4); }
+
 main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .panel { display: none; }
 .panel.active { display: block; animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
 @keyframes slideUp { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: none; } }
+
+/* Калькулятор */
 .calc-box { background: var(--panel); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-md); max-width: 500px; margin: 0 auto; }
 #expr { width: 100%; font-size: 1.6rem; padding: 16px; border: 2px solid var(--btn-h); border-radius: 12px; background: #f8fbff; color: var(--text); font-family: 'Consolas', monospace; text-align: right; outline: none; transition: all 0.2s; }
 #expr:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(66,165,245,0.2); }
@@ -46,10 +49,14 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .keys .danger { color: var(--danger); background: #ffebee; }
 .keys .danger:hover { background: #ffcdd2; }
 .keys .func { font-size: 0.95rem; background: #e1f5fe; color: var(--accent); }
+
+/* Сетка карточек */
 .grid-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 20px; }
 .card { background: var(--panel); border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow-sm); display: flex; flex-direction: column; border: 1px solid rgba(66,165,245,0.1); transition: transform 0.2s; }
 .card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
 .card h3 { color: var(--accent); font-size: 1.1rem; margin-bottom: 16px; font-weight: 700; border-bottom: 2px solid var(--btn); padding-bottom: 8px; }
+
+/* Формы */
 .row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 14px; align-items: flex-end; }
 .row label { display: flex; flex-direction: column; font-size: .85rem; font-weight: 600; color: var(--text-light); flex: 1; }
 .row input { padding: 10px 14px; border: 2px solid var(--btn-h); border-radius: 10px; background: #f8fbff; font-family: 'Consolas', monospace; font-size: 1rem; color: var(--text); outline: none; width: 100%; margin-top: 6px; transition: all 0.2s; }
@@ -58,6 +65,29 @@ main { max-width: 1100px; margin: 0 auto; padding: 0 16px; }
 .btn:hover { background: var(--accent-light); box-shadow: 0 4px 12px rgba(25,118,210,0.3); }
 .btn-alt { background: var(--btn); color: var(--accent); border: 2px solid var(--accent); margin-top: 8px; }
 .btn-alt:hover { background: var(--accent); color: white; }
-.output { background: #f4f9ff; border: 2px dashed var(--accent2); border-radius: 12px; padding: 16px; font-family: 'Consolas', monospace; font-size: 1rem; color: var(--text); white-space: pre-wrap; margin-top: 16px; min-height: 60px; line-height: 1.6; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+
+/* Вывод решений (с сохранением пробелов) */
+pre.output { background: #f4f9ff; border: 2px dashed var(--accent2); border-radius: 12px; padding: 16px; font-family: 'Consolas', monospace; font-size: 1rem; color: var(--text); white-space: pre-wrap; margin-top: 16px; min-height: 60px; line-height: 1.6; box-shadow: inset 0 2px 4px rgba(0,0,0,0.02); }
+
+/* Стили специально для Справочника (без pre-wrap, чтобы текст шёл ровно) */
+.formula-card { padding: 20px; }
+.formula-text { 
+  font-family: 'Inter', 'Segoe UI', sans-serif; 
+  font-size: 0.95rem; 
+  line-height: 1.6; 
+  color: var(--text); 
+  white-space: normal; /* Текст переносится нормально, без дыр */
+  word-wrap: break-word;
+}
+.formula-text b { color: var(--accent); font-weight: 700; }
+.formula-text i { color: var(--text-light); }
+.formula-text hr { border: none; border-top: 1px dashed var(--btn-h); margin: 12px 0; }
+
+/* Стили таблицы */
+.formula-text table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+.formula-text th, .formula-text td { padding: 6px; text-align: center; border-bottom: 1px solid var(--btn-h); }
+.formula-text th { background: #e3f2fd; color: var(--accent); }
+
+/* График */
 #canvas { width: 100%; height: auto; display: block; margin-top: 20px; border-radius: 12px; background: white; border: 2px solid var(--btn-h); }
 footer { text-align: center; margin-top: 40px; color: var(--text-light); font-size: .9rem; opacity: 0.8; }
