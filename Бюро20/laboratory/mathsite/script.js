@@ -1,3 +1,30 @@
+// ============ ТЕМА ============
+function toggleTheme() {
+  document.body.classList.toggle('dark-theme');
+  const isDark = document.body.classList.contains('dark-theme');
+  localStorage.setItem('theme', isDark ? 'dark' : 'light');
+}
+if (localStorage.getItem('theme') === 'dark') {
+  document.body.classList.add('dark-theme');
+}
+
+// ============ КОПИРОВАНИЕ ============
+function copyToClipboard(id) {
+  const text = document.getElementById(id).textContent;
+  navigator.clipboard.writeText(text).then(() => {
+    alert('Результат скопирован в буфер обмена!');
+  }).catch(err => {
+    alert('Ошибка копирования: ' + err);
+  });
+}
+
+// ============ УМНАЯ КЛАВИАТУРА ============
+function insertEq(str) {
+  const input = document.getElementById('eq_input');
+  input.value += str;
+  input.focus();
+}
+
 // ============ УТИЛИТЫ ============
 const fmt = (x, p = 6) => {
   if (!isFinite(x)) return String(x);
@@ -17,7 +44,6 @@ const showOut = (id, text) => {
   const el = document.getElementById(id);
   if(el) el.textContent = text;
 };
-
 const run = (fn, outId) => {
   try {
     const res = fn();
@@ -25,10 +51,33 @@ const run = (fn, outId) => {
       showOut(outId, res);
       document.getElementById(outId).scrollIntoView({ behavior: 'smooth', block: 'center' });
     }
-  } catch (e) {
-    alert('Ошибка: ' + e.message);
-  }
+  } catch (e) { alert('Ошибка: ' + e.message); }
 };
+
+// ============ ГЕНЕРАЦИЯ СПРАВОЧНИКА ============
+function renderFormulas() {
+  const grid = document.getElementById('formula_grid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  formulasDB.forEach(item => {
+    const card = document.createElement('div');
+    card.className = 'card formula-card';
+    card.innerHTML = `<h3>${item.title}</h3><div class="formula-text">${item.text}</div>`;
+    grid.appendChild(card);
+  });
+}
+function filterFormulas() {
+  const query = document.getElementById('formula_search').value.toLowerCase().trim();
+  const cards = document.querySelectorAll('.formula-card');
+  const noResults = document.getElementById('noResults');
+  let found = 0;
+  cards.forEach(card => {
+    const text = card.innerText.toLowerCase();
+    if (text.includes(query)) { card.style.display = 'flex'; found++; }
+    else { card.style.display = 'none'; }
+  });
+  if (noResults) noResults.style.display = (found === 0 && query !== '') ? 'block' : 'none';
+}
 
 // ============ ВКЛАДКИ ============
 document.querySelectorAll('.tab-btn').forEach(btn => {
@@ -83,11 +132,8 @@ const solveEquationSteps = () => {
   
   let [left, right] = eq.split('=');
   
-  const preprocess = (str) => {
-    return str.replace(/(\d+)\/(\d+)/g, (match, p1, p2) => (parseFloat(p1) / parseFloat(p2)).toString());
-  };
-  left = preprocess(left);
-  right = preprocess(right);
+  const preprocess = (str) => str.replace(/(\d+)\/(\d+)/g, (match, p1, p2) => (parseFloat(p1) / parseFloat(p2)).toString());
+  left = preprocess(left); right = preprocess(right);
 
   const getCoefs = (str) => {
     let a = 0, c = 0;
@@ -95,34 +141,26 @@ const solveEquationSteps = () => {
     const rx2 = /([+-]?\d*\.?\d*)x\^2/g;
     while ((match = rx2.exec(str)) !== null) {
       let coef = match[1];
-      if (coef === '' || coef === '+') coef = 1;
-      else if (coef === '-') coef = -1;
-      else coef = parseFloat(coef);
+      if (coef === '' || coef === '+') coef = 1; else if (coef === '-') coef = -1; else coef = parseFloat(coef);
       a += coef;
     }
     let rest = str.replace(/([+-]?\d*\.?\d*)x\^2/g, '');
     const rx1 = /([+-]?\d*\.?\d*)x(?!\^)/g;
     while ((match = rx1.exec(rest)) !== null) {
       let coef = match[1];
-      if (coef === '' || coef === '+') coef = 1;
-      else if (coef === '-') coef = -1;
-      else coef = parseFloat(coef);
+      if (coef === '' || coef === '+') coef = 1; else if (coef === '-') coef = -1; else coef = parseFloat(coef);
       c += coef; 
     }
     rest = rest.replace(/([+-]?\d*\.?\d*)x(?!\^)/g, '');
     let b = 0;
     const rx0 = /([+-]?\d*\.?\d+)/g;
-    while ((match = rx0.exec(rest)) !== null) {
-      b += parseFloat(match[1]);
-    }
+    while ((match = rx0.exec(rest)) !== null) b += parseFloat(match[1]);
     return { a, b: c, c: b }; 
   };
 
-  let L = getCoefs(left);
-  let R = getCoefs(right);
+  let L = getCoefs(left); let R = getCoefs(right);
 
   const formatPart = (coefX, coefNum, isXOnly) => {
-    let parts = [];
     if (isXOnly) {
       if (coefX === 0) return "0";
       return `${coefX === 1 ? '' : coefX === -1 ? '-' : fmt(coefX)}x`;
@@ -146,27 +184,16 @@ const solveEquationSteps = () => {
     if (L.b === R.b) {
       out += L.c === R.c ? "Ответ: Бесконечно много решений (x — любое)" : "Ответ: Нет решений (корней нет)";
     } else {
-      let step = 1;
-      let xCoef, numVal;
+      let step = 1; let xCoef, numVal;
       if (L.b >= R.b) {
-        xCoef = L.b - R.b;
-        numVal = R.c - L.c;
-        let signX = R.b > 0 ? '-' : '+';
-        let valX = Math.abs(R.b);
-        let signNum = L.c > 0 ? '-' : '+';
-        let valNum = Math.abs(L.c);
+        xCoef = L.b - R.b; numVal = R.c - L.c;
         out += `${step++}. Слева x больше. Оставим x слева, а числа перенесём вправо (сменим знаки):\n`;
-        out += `${formatPart(L.b, 0, true)} ${R.b !== 0 ? signX + ' ' + formatPart(valX, 0, true) : ''} = ${formatPart(0, R.c, false)} ${L.c !== 0 ? signNum + ' ' + formatPart(0, valNum, false) : ''}\n\n`;
+        out += `${formatPart(L.b, 0, true)} ${R.b !== 0 ? (R.b > 0 ? '- ' + formatPart(Math.abs(R.b), 0, true) : '+ ' + formatPart(Math.abs(R.b), 0, true)) : ''} = ${formatPart(0, R.c, false)} ${L.c !== 0 ? (L.c > 0 ? '- ' + formatPart(0, Math.abs(L.c), false) : '+ ' + formatPart(0, Math.abs(L.c), false)) : ''}\n\n`;
         out += `${step++}. Приведём подобные:\n${xCoef}x = ${fmt(numVal)}\n\n`;
       } else {
-        xCoef = R.b - L.b;
-        numVal = L.c - R.c;
-        let signX = L.b > 0 ? '-' : '+';
-        let valX = Math.abs(L.b);
-        let signNum = R.c > 0 ? '-' : '+';
-        let valNum = Math.abs(R.c);
+        xCoef = R.b - L.b; numVal = L.c - R.c;
         out += `${step++}. Слева x меньше. Перенесём x вправо, а числа влево (сменим знаки):\n`;
-        out += `${formatPart(0, L.c, false)} ${R.c !== 0 ? signNum + ' ' + formatPart(0, valNum, false) : ''} = ${formatPart(R.b, 0, true)} ${L.b !== 0 ? signX + ' ' + formatPart(valX, 0, true) : ''}\n\n`;
+        out += `${formatPart(0, L.c, false)} ${R.c !== 0 ? (R.c > 0 ? '- ' + formatPart(0, Math.abs(R.c), false) : '+ ' + formatPart(0, Math.abs(R.c), false)) : ''} = ${formatPart(R.b, 0, true)} ${L.b !== 0 ? (L.b > 0 ? '- ' + formatPart(Math.abs(L.b), 0, true) : '+ ' + formatPart(Math.abs(L.b), 0, true)) : ''}\n\n`;
         out += `${step++}. Приведём подобные:\n${fmt(numVal)} = ${xCoef}x\n\n`;
       }
       out += `${step++}. Разделим обе части на ${xCoef}:\nx = ${fmt(numVal)} / ${xCoef}\nx = ${fmt(numVal / xCoef)}`;
@@ -249,12 +276,6 @@ const solveQuad = () => {
   else out += 'Действительных корней нет';
   return out;
 };
-const vieta = () => {
-  const x1 = val('v_x1'), x2 = val('v_x2');
-  const p = -(x1 + x2);
-  const q = x1 * x2;
-  return `Уравнение вида x² + px + q = 0\np = -(x₁ + x₂) = ${fmt(p)}\nq = x₁ · x₂ = ${fmt(q)}\n\nОтвет: x² ${p >= 0 ? '+' : ''} ${fmt(p)}x ${q >= 0 ? '+' : ''} ${fmt(q)} = 0`;
-};
 const solveSys = () => {
   const [a1, b1, c1, a2, b2, c2] = ['sa1','sb1','sc1','sa2','sb2','sc2'].map(val);
   const D = a1*b2 - a2*b1;
@@ -265,46 +286,6 @@ const solveLog = () => {
   const a = val('log_a'), b = val('log_b');
   if (a <= 0 || a === 1 || b <= 0) throw new Error('Некорректные данные');
   return `log_${a}(${b}) = ${fmt(Math.log(b) / Math.log(a))}`;
-};
-const solveAP = () => {
-  const a1 = val('ap_a1'), d = val('ap_d'), n = Math.round(val('ap_n'));
-  const an = a1 + d*(n-1);
-  return `aₙ = ${fmt(an)}\nSₙ = ${fmt(n*(a1+an)/2)}`;
-};
-const solveGP = () => {
-  const b1 = val('gp_b1'), q = val('gp_q'), n = Math.round(val('gp_n'));
-  const bn = b1 * Math.pow(q, n-1);
-  const s = q === 1 ? b1*n : b1*(Math.pow(q, n)-1)/(q-1);
-  return `bₙ = ${fmt(bn)}\nSₙ = ${fmt(s)}`;
-};
-
-// ============ МАТРИЦЫ ============
-const det2 = () => {
-  const a11 = val('m1_11'), a12 = val('m1_12'), a21 = val('m1_21'), a22 = val('m1_22');
-  return `Δ = ${a11}·${a22} - ${a12}·${a21} = ${fmt(a11*a22 - a12*a21)}`;
-};
-const det3 = () => {
-  const a = ['m3_11','m3_12','m3_13','m3_21','m3_22','m3_23','m3_31','m3_32','m3_33'].map(val);
-  const det = a[0]*a[4]*a[8] + a[1]*a[5]*a[6] + a[2]*a[3]*a[7] - a[2]*a[4]*a[6] - a[0]*a[5]*a[7] - a[1]*a[3]*a[8];
-  return `Δ = ${fmt(det)}`;
-};
-
-// ============ КОМПЛЕКСНЫЕ ============
-const calcComplex = (op) => {
-  const a1 = val('c_a1'), b1 = val('c_b1'), a2 = val('c_a2'), b2 = val('c_b2');
-  let a, b;
-  if (op === '+') { a = a1+a2; b = b1+b2; }
-  else if (op === '-') { a = a1-a2; b = b1-b2; }
-  else if (op === '*') { a = a1*a2 - b1*b2; b = a1*b2 + a2*b1; }
-  else if (op === '/') {
-    const den = a2*a2 + b2*b2;
-    if (den === 0) throw new Error('Деление на 0');
-    a = (a1*a2 + b1*b2) / den;
-    b = (b1*a2 - a1*b2) / den;
-  }
-  let res = `${fmt(a)} ${b >= 0 ? '+' : '-'} ${fmt(Math.abs(b))}i`;
-  showOut('compOut', res);
-  document.getElementById('compOut').scrollIntoView({ behavior: 'smooth', block: 'center' });
 };
 
 // ============ ГЕОМЕТРИЯ ============
@@ -327,21 +308,11 @@ const circleCalc = () => {
   if (angle > 0) out += `\nДуга: l = πRα/180 = ${fmt(Math.PI*r*angle/180)}\nСектор: S = πR²α/360 = ${fmt(Math.PI*r*r*angle/360)}`;
   return out;
 };
-const calcParallelogram = () => {
-  const a = val('par_a'), h = val('par_h');
-  return `Площадь параллелограмма: S = a·h = ${fmt(a*h)}`;
-};
-const lawCos = () => {
-  const a=val('coa'), b=val('cob'), g=val('cog');
-  return `c = √(${a}² + ${b}² - 2·${a}·${b}·cos(${g}°)) = ${fmt(Math.sqrt(a*a + b*b - 2*a*b*Math.cos(g*Math.PI/180)))}`;
-};
-const lawSin = () => {
-  const a=val('sia'), al=val('sial'), be=val('sibe');
-  return `b = a · sin(β) / sin(α) = ${fmt(a * Math.sin(be*Math.PI/180) / Math.sin(al*Math.PI/180))}`;
-};
-const distance = () => {
-  const x1=val('dx1'), y1=val('dy1'), x2=val('dx2'), y2=val('dy2');
-  return `d = √((x₂-x₁)² + (y₂-y₁)²) = ${fmt(Math.hypot(x2-x1, y2-y1))}`;
+const vector2D = () => {
+  const x1 = val('v1x'), y1 = val('v1y'), x2 = val('v2x'), y2 = val('v2y');
+  const len1 = Math.hypot(x1, y1), len2 = Math.hypot(x2, y2);
+  const dot = x1*x2 + y1*y2;
+  return `|a| = ${fmt(len1)}\n|b| = ${fmt(len2)}\nСкалярное = ${fmt(dot)}`;
 };
 
 // ============ ТРИГОНОМЕТРИЯ ============
@@ -360,44 +331,6 @@ const solveSinEq = () => {
   if (a < -1 || a > 1) throw new Error('a должно быть от -1 до 1');
   const rad = Math.asin(a);
   return `x₁ = arcsin(${a}) + 360°k = ${fmt(rad * 180/Math.PI)}° + 360°k\nx₂ = 180° - arcsin(${a}) + 360°k = ${fmt(180 - rad * 180/Math.PI)}° + 360°k`;
-};
-const solveCosEq = () => {
-  const a = val('pro_cos_eq');
-  if (a < -1 || a > 1) throw new Error('a должно быть от -1 до 1');
-  const rad = Math.acos(a);
-  return `x = ±arccos(${a}) + 360°k = ±${fmt(rad * 180/Math.PI)}° + 360°k`;
-};
-
-// ============ ВЕКТОРЫ 3D ============
-const vector3D = () => {
-  const x1=val('v3x1'), y1=val('v3y1'), z1=val('v3z1');
-  const x2=val('v3x2'), y2=val('v3y2'), z2=val('v3z2');
-  const len1 = Math.sqrt(x1*x1 + y1*y1 + z1*z1);
-  const len2 = Math.sqrt(x2*x2 + y2*y2 + z2*z2);
-  const dot = x1*x2 + y1*y2 + z1*z2;
-  const cx = y1*z2 - z1*y2; const cy = z1*x2 - x1*z2; const cz = x1*y2 - y1*x2;
-  const crossLen = Math.sqrt(cx*cx + cy*cy + cz*cz);
-  return `|a| = ${fmt(len1)}\n|b| = ${fmt(len2)}\nСкалярное = ${fmt(dot)}\nВекторное = (${fmt(cx)}; ${fmt(cy)}; ${fmt(cz)})\n|a×b| = ${fmt(crossLen)}`;
-};
-
-// ============ ОБЪЁМЫ 3D ============
-const calcCylinder = () => {
-  const r = val('cyl_r'), h = val('cyl_h');
-  return `V = ${fmt(Math.PI * r * r * h)}\nS_полн = ${fmt(2 * Math.PI * r * (r + h))}`;
-};
-const calcCone = () => {
-  const r = val('con_r'), h = val('con_h');
-  const l = Math.sqrt(r*r + h*h);
-  return `V = ${fmt(1/3 * Math.PI * r * r * h)}\nS_полн = ${fmt(Math.PI * r * (r + l))}`;
-};
-const calcFrustum = () => {
-  const r1 = val('frust_r1'), r2 = val('frust_r2'), h = val('frust_h');
-  return `V = ${fmt(1/3 * Math.PI * h * (r1*r1 + r1*r2 + r2*r2))}`;
-};
-const calcPyramid = () => {
-  const a = val('pyr_a'), h = val('pyr_h'), n = Math.round(val('pyr_n'));
-  const S_osn = (n * a * a) / (4 * Math.tan(Math.PI / n));
-  return `V = ${fmt(1/3 * S_osn * h)}\nS_осн = ${fmt(S_osn)}`;
 };
 
 // ============ ФИЗИКА ============
@@ -420,10 +353,6 @@ const calcPressure = () => {
   if (S === 0) throw new Error('S ≠ 0');
   return `p = F / S = ${F} / ${S} = ${fmt(F/S)} Па`;
 };
-const calcArch = () => {
-  const rho = val('ph_ar_rho'), V = val('ph_ar_V');
-  return `F_арх = ρ·g·V = ${rho} · 9.8 · ${V} = ${fmt(rho * 9.8 * V)} Н`;
-};
 const ohmCalc = () => {
   const U = document.getElementById('phU').value;
   const I = document.getElementById('phI').value;
@@ -433,19 +362,31 @@ const ohmCalc = () => {
   if (I && R) return `U = I·R = ${fmt(I*R)} В`;
   throw new Error('Введите 2 значения');
 };
+const calcAcceleration = () => {
+  const v = val('ph_a_v'), v0 = val('ph_a_v0'), t = val('ph_a_t');
+  if (t === 0) throw new Error('t ≠ 0');
+  return `a = (v - v₀) / t = (${v} - ${v0}) / ${t} = ${fmt((v - v0) / t)} м/с²`;
+};
+const calcResistors = () => {
+  const r1 = val('res_r1'), r2 = val('res_r2');
+  return `Последовательное: R = R₁ + R₂ = ${fmt(r1 + r2)} Ом\nПараллельное: R = (R₁·R₂) / (R₁+R₂) = ${fmt((r1*r2)/(r1+r2))} Ом`;
+};
+const calcTemp = () => {
+  const c = val('temp_c');
+  return `T = t (°C) + 273 = ${fmt(c + 273)} К`;
+};
 
 // ============ ХИМИЯ ============
 const atomicMasses = { H:1, He:4, Li:7, Be:9, B:11, C:12, N:14, O:16, F:19, Ne:20, Na:23, Mg:24, Al:27, Si:28, P:31, S:32, Cl:35.5, K:39, Ca:40, Fe:56, Cu:64, Zn:65, Ag:108, Ba:137 };
+
 const calcMolarMass = () => {
   const formula = document.getElementById('chem_formula').value.trim();
   if (!formula) throw new Error('Введите формулу');
   let total = 0;
   const regex = /([A-Z][a-z]?)(\d*)/g;
-  let match;
-  let parsedAny = false;
+  let match; let parsedAny = false;
   while ((match = regex.exec(formula)) !== null) {
-    const el = match[1];
-    const count = parseInt(match[2]) || 1;
+    const el = match[1]; const count = parseInt(match[2]) || 1;
     if (atomicMasses[el] !== undefined) { total += atomicMasses[el] * count; parsedAny = true; }
     else { throw new Error(`Неизвестный элемент: ${el}`); }
   }
@@ -457,47 +398,85 @@ const calcMassFraction = () => {
   if (m_sol === 0) throw new Error('m_р-ра ≠ 0');
   return `ω = (m_в-ва / m_р-ра) · 100% = (${m_sub} / ${m_sol}) · 100% = ${fmt(m_sub / m_sol * 100)}%`;
 };
+const calcMoles = () => {
+  const m = val('chem_n_m'), M = val('chem_n_M');
+  if (M === 0) throw new Error('M ≠ 0');
+  return `n = m / M = ${m} / ${M} = ${fmt(m/M)} моль`;
+};
+const calcGasVolume = () => {
+  const n = val('chem_v_n');
+  return `V = n · 22.4 = ${n} · 22.4 = ${fmt(n * 22.4)} л`;
+};
+const balanceReaction = () => {
+  const eq = document.getElementById('chem_balance').value.replace(/\s/g, '');
+  if (!eq.includes('=')) throw new Error('Нет знака =');
+  let [left, right] = eq.split('=');
+  let leftMols = left.split('+');
+  let rightMols = right.split('+');
+
+  const parseFormula = (f) => {
+    let counts = {};
+    const regex = /([A-Z][a-z]?)(\d*)/g;
+    let match;
+    while ((match = regex.exec(f)) !== null) {
+      const el = match[1]; const count = parseInt(match[2]) || 1;
+      counts[el] = (counts[el] || 0) + count;
+    }
+    return counts;
+  };
+
+  const leftAtoms = leftMols.map(parseFormula);
+  const rightAtoms = rightMols.map(parseFormula);
+
+  for (let a = 1; a <= 10; a++) {
+    for (let b = 1; b <= 10; b++) {
+      for (let c = 1; c <= 10; c++) {
+        for (let d = 1; d <= 10; d++) {
+          if (leftAtoms.length === 2 && rightAtoms.length === 1) {
+            const testLeft = {};
+            for (let k in leftAtoms[0]) testLeft[k] = (testLeft[k] || 0) + leftAtoms[0][k] * a;
+            for (let k in leftAtoms[1]) testLeft[k] = (testLeft[k] || 0) + leftAtoms[1][k] * b;
+
+            const testRight = {};
+            for (let k in rightAtoms[0]) testRight[k] = (testRight[k] || 0) + rightAtoms[0][k] * c;
+
+            let match = true;
+            for (let k in testLeft) if (testLeft[k] !== testRight[k]) match = false;
+            for (let k in testRight) if (testLeft[k] !== testRight[k]) match = false;
+
+            if (match && Object.keys(testLeft).length > 0) {
+              return `${a === 1 ? '' : a}${leftMols[0]} + ${b === 1 ? '' : b}${leftMols[1]} = ${c === 1 ? '' : c}${rightMols[0]}`;
+            }
+          }
+        }
+      }
+    }
+  }
+  return "Не удалось уравнять";
+};
 
 // ============ СТАТИСТИКА ============
 const parseNums = (id) => {
   const str = document.getElementById(id).value;
   return str.split(',').map(x => parseFloat(x.trim().replace(',', '.'))).filter(x => !isNaN(x));
 };
-const calcStats = () => {
-  const arr = parseNums('stat_nums');
+const calcAverage = () => {
+  const arr = parseNums('stat_avg');
+  if (arr.length === 0) throw new Error('Введите числа');
+  const sum = arr.reduce((a, b) => a + b, 0);
+  return `Сумма: ${fmt(sum)}\nСреднее: ${fmt(sum / arr.length)}`;
+};
+const calcMedianMode = () => {
+  const arr = parseNums('stat_med');
   if (arr.length === 0) throw new Error('Введите числа');
   arr.sort((a, b) => a - b);
-  const sum = arr.reduce((a, b) => a + b, 0);
-  const mean = sum / arr.length;
   const mid = Math.floor(arr.length / 2);
   const median = arr.length % 2 !== 0 ? arr[mid] : (arr[mid - 1] + arr[mid]) / 2;
   const counts = {};
   arr.forEach(x => counts[x] = (counts[x] || 0) + 1);
   let mode = arr[0], maxC = 0;
   for (const k in counts) if (counts[k] > maxC) { maxC = counts[k]; mode = k; }
-  return `Количество: ${arr.length}\nСумма: ${fmt(sum)}\nСреднее: ${fmt(mean)}\nМедиана: ${fmt(median)}\nМода: ${mode}`;
-};
-const calcVariance = () => {
-  const arr = parseNums('stat_var');
-  if (arr.length === 0) throw new Error('Введите числа');
-  const mean = arr.reduce((a, b) => a + b, 0) / arr.length;
-  const variance = arr.reduce((a, b) => a + Math.pow(b - mean, 2), 0) / arr.length;
-  return `Среднее: ${fmt(mean)}\nДисперсия: ${fmt(variance)}\nСт. отклонение: ${fmt(Math.sqrt(variance))}`;
-};
-const fact = n => { n = Math.round(n); if (n < 0) throw new Error('Факториал < 0'); let r = 1; for (let i = 2; i <= n; i++) r *= i; return r; };
-const comb = (n, k) => fact(n) / (fact(k) * fact(n - k));
-const perm = n => fact(n);
-const arrFunc = (n, k) => fact(n) / fact(n - k);
-const calcComb = () => {
-  const n = Math.round(val('comb_n'));
-  const k = Math.round(val('comb_k'));
-  if (n < 0 || k < 0 || k > n) throw new Error('Некорректные n и k');
-  return `C(n,k) = ${fmt(comb(n, k))}\nA(n,k) = ${fmt(arrFunc(n, k))}\nP(n) = ${fmt(perm(n))}`;
-};
-const probability = () => {
-  const n = val('prob_n'), m = val('prob_m');
-  if (n === 0) throw new Error('n ≠ 0');
-  return `P = ${fmt(m/n)}`;
+  return `Медиана: ${fmt(median)}\nМода: ${mode}`;
 };
 
 // ============ ГРАФИК ============
@@ -537,7 +516,7 @@ const drawGraph = () => {
   ymin -= pad; ymax += pad;
   const tx = x => m + (x - x0) / (x1 - x0) * (W - 2 * m);
   const ty = y => H - m - (y - ymin) / (ymax - ymin) * (H - 2 * m);
-  ctx.strokeStyle = '#90caf9'; ctx.lineWidth = 1.5;
+  ctx.strokeStyle = document.body.classList.contains('dark-theme') ? '#475569' : '#90caf9'; ctx.lineWidth = 1.5;
   if (ymin <= 0 && ymax >= 0) { ctx.beginPath(); ctx.moveTo(m, ty(0)); ctx.lineTo(W - m, ty(0)); ctx.stroke(); }
   if (x0 <= 0 && x1 >= 0) { ctx.beginPath(); ctx.moveTo(tx(0), m); ctx.lineTo(tx(0), H - m); ctx.stroke(); }
   ctx.strokeStyle = '#1976d2'; ctx.lineWidth = 3;
@@ -549,7 +528,7 @@ const drawGraph = () => {
     else ctx.lineTo(X, Y);
   }
   ctx.stroke();
-  ctx.fillStyle = '#1a237e';
+  ctx.fillStyle = document.body.classList.contains('dark-theme') ? '#f8fafc' : '#1a237e';
   ctx.font = 'bold 16px Consolas, monospace';
   ctx.fillText('y = ' + expr, m + 6, 24);
 };
@@ -584,16 +563,9 @@ const analyzeGraph = () => {
   return out;
 };
 
-// ============ ПОИСК ПО ФОРМУЛАМ ============
-function filterFormulas() {
-  const query = document.getElementById('formula_search').value.toLowerCase();
-  const cards = document.querySelectorAll('.formula-card');
-  cards.forEach(card => {
-    const text = card.innerText.toLowerCase();
-    card.style.display = text.includes(query) ? 'flex' : 'none';
-  });
-}
-
 window.addEventListener('load', () => {
+  renderFormulas();
   if(document.getElementById('canvas')) drawGraph();
+  const observer = new MutationObserver(() => { if(document.getElementById('canvas')) drawGraph(); });
+  observer.observe(document.body, { attributes: true, attributeFilter: ['class'] });
 });

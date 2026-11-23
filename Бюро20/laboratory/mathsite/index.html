@@ -3,30 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEGA Решатель · Абсолютно всё</title>
+<title>MEGA Решатель · Всё включено</title>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header>
-  <h1>🧠 MEGA Решатель</h1>
-  <p>Математика · Геометрия · Физика · Химия · Справочник</p>
+  <div style="display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; padding: 0 20px;">
+    <div>
+      <h1>🧠 MEGA Решатель</h1>
+      <p>Математика · Геометрия · Физика · Химия · Справочник</p>
+    </div>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тёмная тема</button>
+  </div>
 </header>
 
 <nav class="tabs">
   <button class="tab-btn active" data-tab="calc">Калькулятор</button>
   <button class="tab-btn" data-tab="solver">Решатель ур-й</button>
-  <button class="tab-btn" data-tab="primary">5-6 класс</button>
   <button class="tab-btn" data-tab="algebra">Алгебра</button>
-  <button class="tab-btn" data-tab="matrix">Матрицы</button>
-  <button class="tab-btn" data-tab="complex">Комплексные</button>
   <button class="tab-btn" data-tab="geometry">Геометрия</button>
   <button class="tab-btn" data-tab="trig">Тригонометрия</button>
-  <button class="tab-btn" data-tab="vectors3d">Векторы 3D</button>
-  <button class="tab-btn" data-tab="volumes3d">Объёмы 3D</button>
   <button class="tab-btn" data-tab="physics">Физика</button>
   <button class="tab-btn" data-tab="chemistry">Химия</button>
-  <button class="tab-btn" data-tab="stat">Статистика</button>
   <button class="tab-btn" data-tab="graph">График</button>
   <button class="tab-btn" data-tab="formulas">Справочник</button>
 </nav>
@@ -36,7 +35,10 @@
   <section class="panel active" id="calc">
     <div class="calc-box">
       <input id="expr" type="text" placeholder="2^10 + sqrt(144) + sin(30)" autocomplete="off">
-      <div class="result" id="calcResult">Результат:</div>
+      <div class="result-wrapper" style="display:flex; justify-content:space-between; align-items:center;">
+        <div class="result" id="calcResult" style="flex:1; text-align:left;">Результат:</div>
+        <button class="copy-btn" onclick="copyToClipboard('calcResult')">📋 Копировать</button>
+      </div>
       <div class="keys">
         <button data-k="sin(" class="func">sin</button><button data-k="cos(" class="func">cos</button>
         <button data-k="tan(" class="func">tan</button><button data-k="log(" class="func">log</button>
@@ -47,18 +49,14 @@
         <button data-k="(" class="func">(</button><button data-k=")" class="func">)</button>
         <button data-k="!" class="func">!</button><button data-k="π" class="func">π</button>
         <button data-k="e" class="func">e</button>
-        <button data-k="7">7</button><button data-k="8">8</button>
-        <button data-k="9">9</button><button data-k="÷">÷</button>
-        <button data-k="C" class="danger">C</button>
-        <button data-k="4">4</button><button data-k="5">5</button>
-        <button data-k="6">6</button><button data-k="×">×</button>
-        <button data-k="⌫" class="danger">⌫</button>
-        <button data-k="1">1</button><button data-k="2">2</button>
-        <button data-k="3">3</button><button data-k="−">−</button>
-        <button data-k="+" style="background:var(--accent2); color:white;">+</button>
+        <button data-k="7">7</button><button data-k="8">8</button><button data-k="9">9</button>
+        <button data-k="÷">÷</button><button data-k="C" class="danger">C</button>
+        <button data-k="4">4</button><button data-k="5">5</button><button data-k="6">6</button>
+        <button data-k="×">×</button><button data-k="⌫" class="danger">⌫</button>
+        <button data-k="1">1</button><button data-k="2">2</button><button data-k="3">3</button>
+        <button data-k="−">−</button><button data-k="+" style="background:var(--accent2); color:white;">+</button>
         <button data-k="0" style="grid-column: span 2;">0</button>
-        <button data-k=".">.</button>
-        <button data-k="=" class="eq" style="grid-column: span 2;">=</button>
+        <button data-k=".">.</button><button data-k="=" class="eq" style="grid-column: span 2;">=</button>
       </div>
     </div>
   </section>
@@ -67,149 +65,104 @@
   <section class="panel" id="solver">
     <div class="card" style="max-width: 700px; margin: 0 auto;">
       <h3>Пошаговый решатель</h3>
+      <div class="smart-keys">
+        <button onclick="insertEq('x')">x</button>
+        <button onclick="insertEq('x^2')">x²</button>
+        <button onclick="insertEq('+')">+</button>
+        <button onclick="insertEq('-')">−</button>
+        <button onclick="insertEq('=')">=</button>
+        <button onclick="insertEq('/')">/</button>
+        <button onclick="document.getElementById('eq_input').value=''">C</button>
+      </div>
       <div class="row"><label style="flex:1">Уравнение <input type="text" id="eq_input" placeholder="2x-4.5=6x-4.5"></label></div>
       <button class="btn" onclick="run(solveEquationSteps, 'eqOut')">Решить по шагам</button>
-      <pre class="output" id="eqOut">Ответ...</pre>
-    </div>
-  </section>
-
-  <!-- 5-6 КЛАСС -->
-  <section class="panel" id="primary">
-    <div class="grid-cards">
-      <div class="card"><h3>НОД и НОК</h3><div class="row"><label>a<input type="number" id="na"></label><label>b<input type="number" id="nb"></label></div><button class="btn" onclick="run(gcdLcm, 'priOut')">Решить</button></div>
-      <div class="card"><h3>Разложение на простые</h3><div class="row"><label>n<input type="number" id="nn"></label></div><button class="btn" onclick="run(factorize, 'priOut')">Разложить</button></div>
-      <div class="card"><h3>Проценты (все виды)</h3>
-        <div class="row"><label>Число A<input type="number" id="pa_a"></label><label>Число B<input type="number" id="pa_b"></label></div>
-        <button class="btn" onclick="run(percentOfNumber, 'priOut')">A% от B</button>
-        <button class="btn btn-alt" onclick="run(percentRatio, 'priOut')">A составляет % от B</button>
-        <button class="btn btn-alt" onclick="run(percentChange, 'priOut')">Изменение от A к B</button>
+      <div style="position:relative;">
+        <pre class="output" id="eqOut" style="padding-right:40px;">Ответ...</pre>
+        <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('eqOut')">📋</button>
       </div>
-      <div class="card"><h3>Пропорция</h3><div class="row"><label>a<input type="number" id="pra"></label><label>b<input type="number" id="prb"></label><label>c<input type="number" id="prc"></label></div><button class="btn" onclick="run(proportion, 'priOut')">a/b = c/x</button></div>
-      <div class="card"><h3>Дроби</h3><div class="row"><label>a<input type="number" id="f_a"></label><label>b<input type="number" id="f_b"></label><label>c<input type="number" id="f_c"></label><label>d<input type="number" id="f_d"></label></div><div class="row" style="gap: 5px;"><button class="btn" onclick="calcFrac('+')">+</button><button class="btn" onclick="calcFrac('-')">−</button><button class="btn" onclick="calcFrac('*')">×</button><button class="btn" onclick="calcFrac('/')">÷</button></div></div>
     </div>
-    <pre class="output" id="priOut">Ответ...</pre>
   </section>
 
   <!-- АЛГЕБРА -->
   <section class="panel" id="algebra">
     <div class="grid-cards">
-      <div class="card"><h3>Формулы сокр. умножения</h3><div class="row"><label>a<input type="number" id="fsu_a"></label><label>b<input type="number" id="fsu_b"></label></div><button class="btn" onclick="run(fsu, 'algOut')">Вычислить (a±b)², a²-b²</button></div>
       <div class="card"><h3>Линейное: ax + b = 0</h3><div class="row"><label>a<input type="number" id="la"></label><label>b<input type="number" id="lb"></label></div><button class="btn" onclick="run(solveLin, 'algOut')">Решить</button></div>
       <div class="card"><h3>Квадратное: ax² + bx + c = 0</h3><div class="row"><label>a<input type="number" id="qa"></label><label>b<input type="number" id="qb"></label><label>c<input type="number" id="qc"></label></div><button class="btn" onclick="run(solveQuad, 'algOut')">Решить</button></div>
-      <div class="card"><h3>Теорема Виета</h3><div class="row"><label>x₁<input type="number" id="v_x1"></label><label>x₂<input type="number" id="v_x2"></label></div><button class="btn" onclick="run(vieta, 'algOut')">Найти ур-е x²+px+q=0</button></div>
-      <div class="card"><h3>Система 2×2</h3><div class="row"><label>a₁<input type="number" id="sa1"></label><label>b₁<input type="number" id="sb1"></label><label>c₁<input type="number" id="sc1"></label></div><div class="row"><label>a₂<input type="number" id="sa2"></label><label>b₂<input type="number" id="sb2"></label><label>c₂<input type="number" id="sc2"></label></div><button class="btn" onclick="run(solveSys, 'algOut')">Решить</button></div>
-      <div class="card"><h3>Логарифм log_a(b)</h3><div class="row"><label>a (осн)<input type="number" id="log_a"></label><label>b (число)<input type="number" id="log_b"></label></div><button class="btn" onclick="run(solveLog, 'algOut')">Вычислить</button></div>
-      <div class="card"><h3>Арифм. прогрессия</h3><div class="row"><label>a₁<input type="number" id="ap_a1"></label><label>d<input type="number" id="ap_d"></label><label>n<input type="number" id="ap_n"></label></div><button class="btn" onclick="run(solveAP, 'algOut')">aₙ и Sₙ</button></div>
-      <div class="card"><h3>Геом. прогрессия</h3><div class="row"><label>b₁<input type="number" id="gp_b1"></label><label>q<input type="number" id="gp_q"></label><label>n<input type="number" id="gp_n"></label></div><button class="btn" onclick="run(solveGP, 'algOut')">bₙ и Sₙ</button></div>
     </div>
-    <pre class="output" id="algOut">Ответ...</pre>
-  </section>
-
-  <!-- МАТРИЦЫ -->
-  <section class="panel" id="matrix">
-    <div class="grid-cards">
-      <div class="card"><h3>Определитель 2×2</h3><div class="row"><label>a₁₁<input type="number" id="m1_11"></label><label>a₁₂<input type="number" id="m1_12"></label></div><div class="row"><label>a₂₁<input type="number" id="m1_21"></label><label>a₂₂<input type="number" id="m1_22"></label></div><button class="btn" onclick="run(det2, 'matOut')">Вычислить</button></div>
-      <div class="card"><h3>Определитель 3×3 (Саррюс)</h3><div class="row"><label>a₁₁<input type="number" id="m3_11"></label><label>a₁₂<input type="number" id="m3_12"></label><label>a₁₃<input type="number" id="m3_13"></label></div><div class="row"><label>a₂₁<input type="number" id="m3_21"></label><label>a₂₂<input type="number" id="m3_22"></label><label>a₂₃<input type="number" id="m3_23"></label></div><div class="row"><label>a₃₁<input type="number" id="m3_31"></label><label>a₃₂<input type="number" id="m3_32"></label><label>a₃₃<input type="number" id="m3_33"></label></div><button class="btn" onclick="run(det3, 'matOut')">Вычислить</button></div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="algOut">Ответ...</pre>
+      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('algOut')">📋 Копировать</button>
     </div>
-    <pre class="output" id="matOut">Ответ...</pre>
-  </section>
-
-  <!-- КОМПЛЕКСНЫЕ -->
-  <section class="panel" id="complex">
-    <div class="grid-cards">
-      <div class="card"><h3>Комплексные числа (a + bi)</h3><div class="row"><label>a₁<input type="number" id="c_a1"></label><label>b₁<input type="number" id="c_b1"></label></div><div class="row"><label>a₂<input type="number" id="c_a2"></label><label>b₂<input type="number" id="c_b2"></label></div><div class="row" style="gap: 5px;"><button class="btn" onclick="calcComplex('+')">+</button><button class="btn" onclick="calcComplex('-')">−</button><button class="btn" onclick="calcComplex('*')">×</button><button class="btn" onclick="calcComplex('/')">÷</button></div></div>
-    </div>
-    <pre class="output" id="compOut">Ответ...</pre>
   </section>
 
   <!-- ГЕОМЕТРИЯ -->
   <section class="panel" id="geometry">
     <div class="grid-cards">
       <div class="card"><h3>Треугольник (Герон)</h3><div class="row"><label>a<input type="number" id="hea"></label><label>b<input type="number" id="heb"></label><label>c<input type="number" id="hec"></label></div><button class="btn" onclick="run(heron, 'geoOut')">Площадь</button></div>
-      <div class="card"><h3>Прямоугольный треугольник</h3><div class="row"><label>Катет a<input type="number" id="pyth_a"></label><label>Катет b<input type="number" id="pyth_b"></label></div><button class="btn" onclick="run(pythagoras, 'geoOut')">Найти c и углы</button></div>
-      <div class="card"><h3>Окружность</h3><div class="row"><label>Радиус r<input type="number" id="cr"></label><label>Угол дуги (град)<input type="number" id="cr_angle"></label></div><button class="btn" onclick="run(circleCalc, 'geoOut')">Длина, площадь, дуга</button></div>
-      <div class="card"><h3>Параллелограмм / Ромб</h3><div class="row"><label>Сторона a<input type="number" id="par_a"></label><label>Высота h<input type="number" id="par_h"></label></div><button class="btn" onclick="run(calcParallelogram, 'geoOut')">Площадь</button></div>
-      <div class="card"><h3>Теорема косинусов</h3><div class="row"><label>a<input type="number" id="coa"></label><label>b<input type="number" id="cob"></label><label>Угол γ°<input type="number" id="cog"></label></div><button class="btn" onclick="run(lawCos, 'geoOut')">Найти c</button></div>
-      <div class="card"><h3>Теорема синусов</h3><div class="row"><label>a<input type="number" id="sia"></label><label>Угол α°<input type="number" id="sial"></label><label>Угол β°<input type="number" id="sibe"></label></div><button class="btn" onclick="run(lawSin, 'geoOut')">Найти b</button></div>
-      <div class="card"><h3>Расстояние между точками</h3><div class="row"><label>x₁<input type="number" id="dx1"></label><label>y₁<input type="number" id="dy1"></label><label>x₂<input type="number" id="dx2"></label><label>y₂<input type="number" id="dy2"></label></div><button class="btn" onclick="run(distance, 'geoOut')">d</button></div>
+      <div class="card"><h3>Окружность</h3><div class="row"><label>Радиус r<input type="number" id="cr"></label></div><button class="btn" onclick="run(circleCalc, 'geoOut')">Найти всё</button></div>
     </div>
-    <pre class="output" id="geoOut">Ответ...</pre>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="geoOut">Ответ...</pre>
+      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('geoOut')">📋 Копировать</button>
+    </div>
   </section>
 
   <!-- ТРИГОНОМЕТРИЯ -->
   <section class="panel" id="trig">
     <div class="grid-cards">
       <div class="card"><h3>Значения sin, cos, tg, ctg</h3><div class="row"><label>Угол (градусы)<input type="number" id="angle"></label></div><button class="btn" onclick="run(trigVals, 'trigOut')">Вычислить</button></div>
-      <div class="card"><h3>Основное тождество</h3><div class="row"><label>sin α<input type="number" id="t_sin" step="0.01"></label></div><button class="btn" onclick="run(trigIdentity, 'trigOut')">Найти cos и tg</button></div>
-      <div class="card"><h3>Уравнение sin x = a</h3><div class="row"><label>a<input type="number" id="pro_sin_eq" step="0.1"></label></div><button class="btn" onclick="run(solveSinEq, 'trigOut')">Найти x</button></div>
-      <div class="card"><h3>Уравнение cos x = a</h3><div class="row"><label>a<input type="number" id="pro_cos_eq" step="0.1"></label></div><button class="btn" onclick="run(solveCosEq, 'trigOut')">Найти x</button></div>
     </div>
-    <pre class="output" id="trigOut">Ответ...</pre>
-  </section>
-
-  <!-- ВЕКТОРЫ 3D -->
-  <section class="panel" id="vectors3d">
-    <div class="grid-cards">
-      <div class="card">
-        <h3>Векторы в пространстве</h3>
-        <div class="row"><label>x₁<input type="number" id="v3x1"></label><label>y₁<input type="number" id="v3y1"></label><label>z₁<input type="number" id="v3z1"></label></div>
-        <div class="row"><label>x₂<input type="number" id="v3x2"></label><label>y₂<input type="number" id="v3y2"></label><label>z₂<input type="number" id="v3z2"></label></div>
-        <button class="btn" onclick="run(vector3D, 'vec3Out')">Длины, скалярное и векторное</button>
-      </div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="trigOut">Ответ...</pre>
+      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('trigOut')">📋 Копировать</button>
     </div>
-    <pre class="output" id="vec3Out">Ответ...</pre>
-  </section>
-
-  <!-- ОБЪЁМЫ 3D -->
-  <section class="panel" id="volumes3d">
-    <div class="grid-cards">
-      <div class="card"><h3>Цилиндр</h3><div class="row"><label>R<input type="number" id="cyl_r"></label><label>h<input type="number" id="cyl_h"></label></div><button class="btn" onclick="run(calcCylinder, 'volOut')">V и S</button></div>
-      <div class="card"><h3>Конус</h3><div class="row"><label>R<input type="number" id="con_r"></label><label>h<input type="number" id="con_h"></label></div><button class="btn" onclick="run(calcCone, 'volOut')">V и S</button></div>
-      <div class="card"><h3>Усечённый конус</h3><div class="row"><label>R₁<input type="number" id="frust_r1"></label><label>R₂<input type="number" id="frust_r2"></label><label>h<input type="number" id="frust_h"></label></div><button class="btn" onclick="run(calcFrustum, 'volOut')">V</button></div>
-      <div class="card"><h3>Пирамида (правильная)</h3><div class="row"><label>a (сторона)<input type="number" id="pyr_a"></label><label>h<input type="number" id="pyr_h"></label><label>n (углов)<input type="number" id="pyr_n" value="4"></label></div><button class="btn" onclick="run(calcPyramid, 'volOut')">V и S</button></div>
-    </div>
-    <pre class="output" id="volOut">Ответ...</pre>
   </section>
 
   <!-- ФИЗИКА -->
   <section class="panel" id="physics">
     <div class="grid-cards">
-      <div class="card"><h3>Скорость (Кинематика)</h3><div class="row"><label>S (путь)<input type="number" id="ph_s"></label><label>t (время)<input type="number" id="ph_t"></label></div><button class="btn" onclick="run(calcSpeed, 'phyOut')">v = S/t</button></div>
-      <div class="card"><h3>Плотность: ρ = m/V</h3><div class="row"><label>m (кг)<input type="number" id="ph_m"></label><label>V (м³)<input type="number" id="ph_V"></label></div><button class="btn" onclick="run(calcDensity, 'phyOut')">Вычислить</button></div>
-      <div class="card"><h3>Сила тяжести: F = mg</h3><div class="row"><label>m (кг)<input type="number" id="ph_gm"></label></div><button class="btn" onclick="run(calcGravity, 'phyOut')">Вычислить</button></div>
-      <div class="card"><h3>Давление: p = F/S</h3><div class="row"><label>F (Н)<input type="number" id="ph_F"></label><label>S (м²)<input type="number" id="ph_S"></label></div><button class="btn" onclick="run(calcPressure, 'phyOut')">Вычислить</button></div>
-      <div class="card"><h3>Сила Архимеда</h3><div class="row"><label>ρ_ж<input type="number" id="ph_ar_rho"></label><label>V (м³)<input type="number" id="ph_ar_V"></label></div><button class="btn" onclick="run(calcArch, 'phyOut')">F = ρgV</button></div>
+      <div class="card"><h3>Скорость: v = S/t</h3><div class="row"><label>S (путь)<input type="number" id="ph_s"></label><label>t (время)<input type="number" id="ph_t"></label></div><button class="btn" onclick="run(calcSpeed, 'phyOut')">Вычислить</button></div>
       <div class="card"><h3>Закон Ома</h3><div class="row"><label>U (В)<input type="number" id="phU"></label><label>I (А)<input type="number" id="phI"></label><label>R (Ом)<input type="number" id="phR"></label></div><button class="btn" onclick="run(ohmCalc, 'phyOut')">Найти неизвестное</button></div>
+      <div class="card"><h3>Соединение резисторов</h3>
+        <div class="row"><label>R₁<input type="number" id="res_r1"></label><label>R₂<input type="number" id="res_r2"></label></div>
+        <button class="btn" onclick="run(calcResistors, 'phyOut')">Найти общее R</button>
+      </div>
+      <div class="card"><h3>Перевод температуры</h3><div class="row"><label>Цельсий (°C)<input type="number" id="temp_c"></label></div><button class="btn" onclick="run(calcTemp, 'phyOut')">В Кельвины</button></div>
     </div>
-    <pre class="output" id="phyOut">Ответ...</pre>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="phyOut">Ответ...</pre>
+      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('phyOut')">📋 Копировать</button>
+    </div>
   </section>
 
   <!-- ХИМИЯ -->
   <section class="panel" id="chemistry">
     <div class="grid-cards">
-      <div class="card">
-        <h3>Молярная масса</h3>
-        <div class="row"><label style="flex:1">Формула (например: H2SO4) <input type="text" id="chem_formula"></label></div>
-        <button class="btn" onclick="run(calcMolarMass, 'chemOut')">Рассчитать</button>
-      </div>
-      <div class="card">
-        <h3>Массовая доля (ω)</h3>
-        <div class="row"><label>m_в-ва (г)<input type="number" id="chem_m_sub"></label><label>m_р-ра (г)<input type="number" id="chem_m_sol"></label></div>
-        <button class="btn" onclick="run(calcMassFraction, 'chemOut')">Рассчитать %</button>
+      <div class="card"><h3>Молярная масса</h3><div class="row"><label style="flex:1">Формула (H2SO4) <input type="text" id="chem_formula"></label></div><button class="btn" onclick="run(calcMolarMass, 'chemOut')">Рассчитать</button></div>
+      <div class="card"><h3>Балансировка реакции</h3><div class="row"><label style="flex:1">Уравнение (H2+O2=H2O) <input type="text" id="chem_balance" placeholder="H2+O2=H2O"></label></div><button class="btn" onclick="run(balanceReaction, 'chemOut')">Уравнять</button></div>
+      <div class="card" style="grid-column: 1 / -1;">
+        <h3>Таблица Менделеева (ключевые элементы)</h3>
+        <div style="display:flex; flex-wrap:wrap; gap:5px; font-size:0.8rem;">
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Водород">H (1)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Гелий">He (4)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Литий">Li (7)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Углерод">C (12)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Азот">N (14)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Кислород">O (16)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Натрий">Na (23)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Магний">Mg (24)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Алюминий">Al (27)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Сера">S (32)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Хлор">Cl (35.5)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Железо">Fe (56)</span>
+          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Медь">Cu (64)</span>
+        </div>
       </div>
     </div>
-    <pre class="output" id="chemOut">Ответ...</pre>
-  </section>
-
-  <!-- СТАТИСТИКА -->
-  <section class="panel" id="stat">
-    <div class="grid-cards">
-      <div class="card"><h3>Среднее, Медиана, Мода</h3><div class="row"><label style="flex:1">Числа (через запятую)<input type="text" id="stat_nums" placeholder="1, 2, 3, 4, 5"></label></div><button class="btn" onclick="run(calcStats, 'statOut')">Вычислить</button></div>
-      <div class="card"><h3>Дисперсия и отклонение</h3><div class="row"><label style="flex:1">Числа (через запятую)<input type="text" id="stat_var" placeholder="10, 12, 14"></label></div><button class="btn" onclick="run(calcVariance, 'statOut')">Вычислить</button></div>
-      <div class="card"><h3>Комбинаторика</h3><div class="row"><label>n<input type="number" id="comb_n"></label><label>k<input type="number" id="comb_k"></label></div><button class="btn" onclick="run(calcComb, 'statOut')">Вычислить C, A, P</button></div>
-      <div class="card"><h3>Вероятность</h3><div class="row"><label>Благоприятные m<input type="number" id="prob_m"></label><label>Всего n<input type="number" id="prob_n"></label></div><button class="btn" onclick="run(probability, 'statOut')">Найти P</button></div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="chemOut">Ответ...</pre>
+      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('chemOut')">📋 Копировать</button>
     </div>
-    <pre class="output" id="statOut">Ответ...</pre>
   </section>
 
   <!-- ГРАФИК -->
@@ -222,270 +175,25 @@
         <label>до<input type="number" id="gx1" value="10"></label>
       </div>
       <button class="btn" onclick="run(drawGraph, '')">Построить график</button>
-      <button class="btn btn-alt" onclick="run(analyzeGraph, 'graphOut')">Анализ (корни и экстремумы)</button>
-      <pre class="output" id="graphOut" style="margin-top:10px;">Анализ...</pre>
       <canvas id="canvas" width="900" height="450"></canvas>
     </div>
   </section>
 
-  <!-- СПРАВОЧНИК ФОРМУЛ (ОГРОМНЫЙ) -->
+  <!-- СПРАВОЧНИК -->
   <section class="panel" id="formulas">
     <div class="row" style="max-width: 600px; margin: 0 auto 20px;">
-      <label style="flex:1">🔍 Поиск по формулам <input type="text" id="formula_search" placeholder="Например: cos, синус, Пифагор, логарифм..." oninput="filterFormulas()"></label>
+      <label style="flex:1">🔍 Поиск по формулам <input type="text" id="formula_search" placeholder="Например: cos, процент, Ом" oninput="filterFormulas()"></label>
     </div>
-    
-    <div class="grid-cards" id="formula_grid">
-      
-      <!-- 5-6 КЛАСС -->
-      <div class="card formula-card">
-        <h3>Обыкновенные дроби</h3>
-        <div class="formula-text">
-          <b>Сложение/вычитание:</b> приводим к общему знаменателю.<br>
-          a/b ± c/d = (a·d ± c·b) / (b·d)<br><br>
-          <b>Умножение:</b> a/b · c/d = (a·c) / (b·d)<br>
-          <b>Деление:</b> a/b ÷ c/d = a/b · d/c (переворачиваем вторую дробь).
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Проценты</h3>
-        <div class="formula-text">
-          • Чтобы найти p% от числа A: <b>A · p / 100</b>.<br>
-          • Чтобы найти, сколько % A от B: <b>(A / B) · 100%</b>.<br>
-          • На сколько % изменилось: <b>((B - A) / A) · 100%</b>.
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Пропорции</h3>
-        <div class="formula-text">
-          a / b = c / d.<br>
-          Главное свойство: <b>a · d = b · c</b> (произведение крайних равно произведению средних).
-        </div>
-      </div>
-
-      <!-- АЛГЕБРА -->
-      <div class="card formula-card">
-        <h3>Формулы сокращённого умножения</h3>
-        <div class="formula-text">
-          (a+b)² = a² + 2ab + b²<br>
-          (a-b)² = a² - 2ab + b²<br>
-          a² - b² = (a-b)(a+b)<br>
-          (a+b)³ = a³ + 3a²b + 3ab² + b³<br>
-          a³ + b³ = (a+b)(a² - ab + b²)<br>
-          a³ - b³ = (a-b)(a² + ab + b²)
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Свойства степеней</h3>
-        <div class="formula-text">
-          aᵐ · aⁿ = aᵐ⁺ⁿ<br>
-          aᵐ / aⁿ = aᵐ⁻ⁿ<br>
-          (aᵐ)ⁿ = aᵐⁿ<br>
-          a⁻ⁿ = 1 / aⁿ<br>
-          a⁰ = 1 (при a≠0)<br>
-          (ab)ⁿ = aⁿ · bⁿ
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Свойства корней</h3>
-        <div class="formula-text">
-          √(ab) = √a · √b<br>
-          √(a/b) = √a / √b<br>
-          ⁿ√(aᵐ) = a^(m/n)<br>
-          (√a)² = a (при a ≥ 0).
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Логарифмы</h3>
-        <div class="formula-text">
-          <b>log_a(b) = c</b> означает a^c = b.<br><br>
-          log_a(xy) = log_a(x) + log_a(y)<br>
-          log_a(x/y) = log_a(x) - log_a(y)<br>
-          log_a(xⁿ) = n · log_a(x)<br>
-          log_a(b) = 1 / log_b(a)
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Квадратные уравнения</h3>
-        <div class="formula-text">
-          ax² + bx + c = 0<br>
-          Дискриминант: D = b² - 4ac<br>
-          Если D > 0: x₁,₂ = (-b ± √D) / 2a.<br>
-          Если D = 0: x = -b / 2a.<br>
-          Если D < 0: корней нет.<br><br>
-          <i>Виета (для x²+px+q=0):</i> x₁ + x₂ = -p, x₁·x₂ = q.
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Прогрессии</h3>
-        <div class="formula-text">
-          <b>Арифметическая:</b><br>
-          aₙ = a₁ + d(n-1)<br>
-          Sₙ = (a₁ + aₙ) · n / 2<br><br>
-          <b>Геометрическая:</b><br>
-          bₙ = b₁ · q^(n-1)<br>
-          Sₙ = b₁(qⁿ - 1) / (q - 1).
-        </div>
-      </div>
-
-      <!-- ТРИГОНОМЕТРИЯ -->
-      <div class="card formula-card">
-        <h3>Таблица основных углов</h3>
-        <div class="formula-text">
-          <table>
-            <tr><th>Угол</th><th>0°</th><th>30°</th><th>45°</th><th>60°</th><th>90°</th></tr>
-            <tr><td><b>sin</b></td><td>0</td><td>1/2</td><td>√2/2</td><td>√3/2</td><td>1</td></tr>
-            <tr><td><b>cos</b></td><td>1</td><td>√3/2</td><td>√2/2</td><td>1/2</td><td>0</td></tr>
-            <tr><td><b>tg</b></td><td>0</td><td>1/√3</td><td>1</td><td>√3</td><td>∞</td></tr>
-            <tr><td><b>ctg</b></td><td>∞</td><td>√3</td><td>1</td><td>1/√3</td><td>0</td></tr>
-          </table>
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Тригонометрические тождества</h3>
-        <div class="formula-text">
-          sin²α + cos²α = 1<br>
-          tg α = sin α / cos α<br>
-          ctg α = cos α / sin α<br>
-          1 + tg²α = 1 / cos²α<br>
-          1 + ctg²α = 1 / sin²α<br>
-          tg α · ctg α = 1
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Сложение и двойной угол</h3>
-        <div class="formula-text">
-          sin(α±β) = sinα·cosβ ± cosα·sinβ<br>
-          cos(α±β) = cosα·cosβ ∓ sinα·sinβ<br>
-          sin(2α) = 2·sinα·cosα<br>
-          cos(2α) = cos²α - sin²α
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Сумма и произведение</h3>
-        <div class="formula-text">
-          sin α + sin β = 2·sin((α+β)/2)·cos((α-β)/2)<br>
-          sin α - sin β = 2·sin((α-β)/2)·cos((α+β)/2)<br>
-          cos α + cos β = 2·cos((α+β)/2)·cos((α-β)/2)<br>
-          sin α · cos β = ½(sin(α+β) + sin(α-β))
-        </div>
-      </div>
-
-      <!-- ГЕОМЕТРИЯ -->
-      <div class="card formula-card">
-        <h3>Теоремы треугольника</h3>
-        <div class="formula-text">
-          <b>Пифагор:</b> c² = a² + b².<br>
-          <b>Косинусов:</b> c² = a² + b² - 2ab·cos γ.<br>
-          <b>Синусов:</b> a/sin α = b/sin β = c/sin γ = 2R.
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Площади фигур</h3>
-        <div class="formula-text">
-          Треугольник: S = ½ · a · h.<br>
-          Треугольник (Герон): S = √(p(p-a)(p-b)(p-c)).<br>
-          Параллелограмм: S = a · h.<br>
-          Трапеция: S = (a+b)/2 · h.<br>
-          Круг: S = πR².<br>
-          Сектор: S = πR²α/360°.
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Окружность и векторы</h3>
-        <div class="formula-text">
-          Длина окружности: C = 2πR.<br>
-          Длина дуги: l = πRα/180°.<br><br>
-          Вектор: длина |a| = √(x² + y²).<br>
-          Скалярное произведение: a·b = x₁x₂ + y₁y₂.
-        </div>
-      </div>
-
-      <!-- СТЕРЕОМЕТРИЯ -->
-      <div class="card formula-card">
-        <h3>Объёмы и площади поверхности</h3>
-        <div class="formula-text">
-          Шар: V = 4/3·πR³, S = 4πR².<br>
-          Цилиндр: V = πR²h, S_полн = 2πR(R+h).<br>
-          Конус: V = 1/3·πR²h.<br>
-          Пирамида: V = 1/3·S_осн·h.<br>
-          Параллелепипед: V = a·b·c.
-        </div>
-      </div>
-
-      <!-- МАТЕМАТИЧЕСКИЙ АНАЛИЗ -->
-      <div class="card formula-card">
-        <h3>Производные</h3>
-        <div class="formula-text">
-          (xⁿ)' = n·xⁿ⁻¹<br>
-          (sin x)' = cos x<br>
-          (cos x)' = -sin x<br>
-          (eˣ)' = eˣ<br>
-          (ln x)' = 1/x<br><br>
-          Правила: (uv)' = u'v + uv', (u/v)' = (u'v - uv')/v².
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Интегралы</h3>
-        <div class="formula-text">
-          ∫ xⁿ dx = xⁿ⁺¹/(n+1) + C<br>
-          ∫ sin x dx = -cos x + C<br>
-          ∫ cos x dx = sin x + C<br>
-          ∫ eˣ dx = eˣ + C<br>
-          ∫ 1/x dx = ln|x| + C
-        </div>
-      </div>
-
-      <!-- ФИЗИКА -->
-      <div class="card formula-card">
-        <h3>Физика: Механика</h3>
-        <div class="formula-text">
-          v = S / t (скорость)<br>
-          a = (v - v₀) / t (ускорение)<br>
-          F = m · a (2-й закон Ньютона)<br>
-          F_тяж = m · g (g ≈ 9.8)<br>
-          p = F / S (давление)
-        </div>
-      </div>
-
-      <div class="card formula-card">
-        <h3>Физика: Электричество</h3>
-        <div class="formula-text">
-          I = U / R (Закон Ома)<br>
-          P = U · I (мощность тока)<br>
-          Q = I²Rt (Джоуль-Ленц)<br>
-          F = k · (q₁q₂) / r² (Кулон)
-        </div>
-      </div>
-
-      <!-- ХИМИЯ -->
-      <div class="card formula-card">
-        <h3>Химия: Основы</h3>
-        <div class="formula-text">
-          n = m / M (количество вещества)<br>
-          V = n · 22.4 (объём газа при н.у.)<br>
-          ω = (m_вещества / m_раствора) · 100% (масс. доля)<br>
-          C = n / V (молярная концентрация)
-        </div>
-      </div>
-
+    <div class="grid-cards" id="formula_grid"></div>
+    <div id="noResults" style="display:none; text-align:center; padding:40px; font-size:1.2rem; color:var(--text-light);">
+      😔 По вашему запросу ничего не найдено.
     </div>
   </section>
 </main>
 
 <footer>© MEGA Решатель — всё в одном месте</footer>
+
+<script src="data.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
