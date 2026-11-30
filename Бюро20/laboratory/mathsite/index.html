@@ -3,26 +3,36 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>MEGA Решатель · Всё включено</title>
+<title>MEGA Решатель · ABSOLUTE MAX</title>
 <link rel="stylesheet" href="style.css">
+<!-- Подключаем математический движок Nerdamer -->
+<script src="https://cdn.jsdelivr.net/npm/nerdamer@1.1.13/all.min.js"></script>
+<!-- Подключаем нейросеть Puter.js -->
+<script src="https://js.puter.com/v2/"></script>
 </head>
 <body>
 
 <header>
   <div style="display:flex; justify-content:space-between; align-items:center; max-width:1100px; margin:0 auto; padding: 0 20px;">
     <div>
-      <h1>🧠 MEGA Решатель</h1>
-      <p>Математика · Геометрия · Физика · Химия · Справочник</p>
+      <h1>🧠 MEGA Решатель AI</h1>
+      <p>Математика · Физика · Химия · Умный помощник</p>
     </div>
-    <button class="theme-btn" onclick="toggleTheme()">🌙 Тёмная тема</button>
+    <button class="theme-btn" onclick="toggleTheme()">🌙 Тема</button>
   </div>
 </header>
 
 <nav class="tabs">
   <button class="tab-btn active" data-tab="calc">Калькулятор</button>
   <button class="tab-btn" data-tab="solver">Решатель ур-й</button>
+  <button class="tab-btn" data-tab="ai">🤖 AI-Репетитор</button>
+  <button class="tab-btn" data-tab="primary">5-6 класс</button>
   <button class="tab-btn" data-tab="algebra">Алгебра</button>
+  <button class="tab-btn" data-tab="matrix">Матрицы</button>
+  <button class="tab-btn" data-tab="complex">Комплексные</button>
   <button class="tab-btn" data-tab="geometry">Геометрия</button>
+  <button class="tab-btn" data-tab="vectors3d">Векторы 3D</button>
+  <button class="tab-btn" data-tab="volumes3d">Объёмы 3D</button>
   <button class="tab-btn" data-tab="trig">Тригонометрия</button>
   <button class="tab-btn" data-tab="physics">Физика</button>
   <button class="tab-btn" data-tab="chemistry">Химия</button>
@@ -34,10 +44,10 @@
   <!-- КАЛЬКУЛЯТОР -->
   <section class="panel active" id="calc">
     <div class="calc-box">
-      <input id="expr" type="text" placeholder="2^10 + sqrt(144) + sin(30)" autocomplete="off">
+      <input id="expr" type="text" placeholder="Например: 2^10 + sqrt(144) + sin(30)" autocomplete="off">
       <div class="result-wrapper" style="display:flex; justify-content:space-between; align-items:center;">
         <div class="result" id="calcResult" style="flex:1; text-align:left;">Результат:</div>
-        <button class="copy-btn" onclick="copyToClipboard('calcResult')">📋 Копировать</button>
+        <button class="copy-btn" onclick="copyToClipboard('calcResult')">📋</button>
       </div>
       <div class="keys">
         <button data-k="sin(" class="func">sin</button><button data-k="cos(" class="func">cos</button>
@@ -64,22 +74,52 @@
   <!-- РЕШАТЕЛЬ УРАВНЕНИЙ -->
   <section class="panel" id="solver">
     <div class="card" style="max-width: 700px; margin: 0 auto;">
-      <h3>Пошаговый решатель</h3>
+      <h3>Пошаговый решатель (Nerdamer) <button id="micBtn" class="copy-btn" style="float:right; margin-left:10px;">🎤 Сказать</button></h3>
       <div class="smart-keys">
-        <button onclick="insertEq('x')">x</button>
-        <button onclick="insertEq('x^2')">x²</button>
-        <button onclick="insertEq('+')">+</button>
-        <button onclick="insertEq('-')">−</button>
-        <button onclick="insertEq('=')">=</button>
-        <button onclick="insertEq('/')">/</button>
+        <button onclick="insertEq('x')">x</button><button onclick="insertEq('x^2')">x²</button>
+        <button onclick="insertEq('+')">+</button><button onclick="insertEq('-')">−</button>
+        <button onclick="insertEq('=')">=</button><button onclick="insertEq('/')">/</button>
+        <button onclick="insertEq('!')">!</button>
         <button onclick="document.getElementById('eq_input').value=''">C</button>
       </div>
       <div class="row"><label style="flex:1">Уравнение <input type="text" id="eq_input" placeholder="2x-4.5=6x-4.5"></label></div>
-      <button class="btn" onclick="run(solveEquationSteps, 'eqOut')">Решить по шагам</button>
+      <button class="btn" onclick="solveWithNerdamer()">Решить</button>
       <div style="position:relative;">
         <pre class="output" id="eqOut" style="padding-right:40px;">Ответ...</pre>
         <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('eqOut')">📋</button>
       </div>
+    </div>
+  </section>
+
+  <!-- AI-РЕПЕТИТОР -->
+  <section class="panel" id="ai">
+    <div class="card" style="max-width: 700px; margin: 0 auto;">
+      <h3>🤖 Умный помощник (Нейросеть)</h3>
+      <p style="color:var(--text-light); margin-bottom: 15px;">Задай любой вопрос. Я понимаю контекст и решу задачу по шагам.</p>
+      <div class="row"><label style="flex:1">Твой вопрос <input type="text" id="ai_input" placeholder="Сколько будет 2+2*2? или Найди площадь круга"></label></div>
+      <button class="btn" onclick="askAI()">Спросить</button>
+      <div style="margin-top:20px;">
+        <div id="ai_chat" style="background:var(--bg); border-radius:12px; padding:16px; min-height:100px; max-height:400px; overflow-y:auto; font-size:0.95rem; line-height:1.5;"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5-6 КЛАСС -->
+  <section class="panel" id="primary">
+    <div class="grid-cards">
+      <div class="card"><h3>НОД и НОК</h3><div class="row"><label>a<input type="number" id="na"></label><label>b<input type="number" id="nb"></label></div><button class="btn" onclick="run(gcdLcm, 'priOut')">Решить</button></div>
+      <div class="card"><h3>Разложение на простые</h3><div class="row"><label>n<input type="number" id="nn"></label></div><button class="btn" onclick="run(factorize, 'priOut')">Разложить</button></div>
+      <div class="card"><h3>Проценты</h3>
+        <div class="row"><label>Число A<input type="number" id="pa_a"></label><label>Число B<input type="number" id="pa_b"></label></div>
+        <button class="btn" onclick="run(percentOfNumber, 'priOut')">A% от B</button>
+        <button class="btn btn-alt" onclick="run(percentRatio, 'priOut')">A от B в %</button>
+        <button class="btn btn-alt" onclick="run(percentChange, 'priOut')">Изменение %</button>
+      </div>
+      <div class="card"><h3>Пропорция a/b = c/x</h3><div class="row"><label>a<input type="number" id="pra"></label><label>b<input type="number" id="prb"></label><label>c<input type="number" id="prc"></label></div><button class="btn" onclick="run(proportion, 'priOut')">Найти x</button></div>
+      <div class="card"><h3>Дроби</h3><div class="row"><label>a<input type="number" id="f_a"></label><label>b<input type="number" id="f_b"></label><label>c<input type="number" id="f_c"></label><label>d<input type="number" id="f_d"></label></div><div class="row" style="gap: 5px;"><button class="btn" onclick="calcFrac('+')">+</button><button class="btn" onclick="calcFrac('-')">−</button><button class="btn" onclick="calcFrac('*')">×</button><button class="btn" onclick="calcFrac('/')">÷</button></div></div>
+    </div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="priOut">Ответ...</pre>
     </div>
   </section>
 
@@ -91,7 +131,37 @@
     </div>
     <div style="position:relative; max-width:700px; margin: 20px auto;">
       <pre class="output" id="algOut">Ответ...</pre>
-      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('algOut')">📋 Копировать</button>
+    </div>
+  </section>
+
+  <!-- МАТРИЦЫ -->
+  <section class="panel" id="matrix">
+    <div class="grid-cards">
+      <div class="card"><h3>Определитель 2×2</h3><div class="row"><label>a₁₁<input type="number" id="m2_11"></label><label>a₁₂<input type="number" id="m2_12"></label></div><div class="row"><label>a₂₁<input type="number" id="m2_21"></label><label>a₂₂<input type="number" id="m2_22"></label></div><button class="btn" onclick="run(det2, 'matOut')">Вычислить</button></div>
+      <div class="card"><h3>Система 3×3 (Крамер)</h3>
+        <div class="row"><label>a₁<input type="number" id="s3_a1"></label><label>b₁<input type="number" id="s3_b1"></label><label>c₁<input type="number" id="s3_c1"></label><label>d₁<input type="number" id="s3_d1"></label></div>
+        <div class="row"><label>a₂<input type="number" id="s3_a2"></label><label>b₂<input type="number" id="s3_b2"></label><label>c₂<input type="number" id="s3_c2"></label><label>d₂<input type="number" id="s3_d2"></label></div>
+        <div class="row"><label>a₃<input type="number" id="s3_a3"></label><label>b₃<input type="number" id="s3_b3"></label><label>c₃<input type="number" id="s3_c3"></label><label>d₃<input type="number" id="s3_d3"></label></div>
+        <button class="btn" onclick="run(solveSys3, 'matOut')">Решить</button>
+      </div>
+    </div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="matOut">Ответ...</pre>
+    </div>
+  </section>
+
+  <!-- КОМПЛЕКСНЫЕ -->
+  <section class="panel" id="complex">
+    <div class="card" style="max-width:700px; margin: 0 auto;">
+      <h3>Действия с комплексными числами (a + bi)</h3>
+      <div class="row"><label>a₁<input type="number" id="c_a1"></label><label>b₁<input type="number" id="c_b1"></label></div>
+      <div class="row"><label>a₂<input type="number" id="c_a2"></label><label>b₂<input type="number" id="c_b2"></label></div>
+      <div class="row" style="gap: 10px;">
+        <button class="btn" onclick="calcComplex('+')">+</button><button class="btn" onclick="calcComplex('-')">−</button><button class="btn" onclick="calcComplex('*')">×</button><button class="btn" onclick="calcComplex('/')">÷</button>
+      </div>
+    </div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="compOut">Ответ...</pre>
     </div>
   </section>
 
@@ -103,7 +173,31 @@
     </div>
     <div style="position:relative; max-width:700px; margin: 20px auto;">
       <pre class="output" id="geoOut">Ответ...</pre>
-      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('geoOut')">📋 Копировать</button>
+    </div>
+  </section>
+
+  <!-- ВЕКТОРЫ 3D -->
+  <section class="panel" id="vectors3d">
+    <div class="card" style="max-width:700px; margin: 0 auto;">
+      <h3>Векторы в пространстве</h3>
+      <div class="row"><label>x₁<input type="number" id="v3_x1"></label><label>y₁<input type="number" id="v3_y1"></label><label>z₁<input type="number" id="v3_z1"></label></div>
+      <div class="row"><label>x₂<input type="number" id="v3_x2"></label><label>y₂<input type="number" id="v3_y2"></label><label>z₂<input type="number" id="v3_z2"></label></div>
+      <button class="btn" onclick="run(vector3D, 'v3Out')">Длины и произведения</button>
+    </div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="v3Out">Ответ...</pre>
+    </div>
+  </section>
+
+  <!-- ОБЪЁМЫ 3D -->
+  <section class="panel" id="volumes3d">
+    <div class="grid-cards">
+      <div class="card"><h3>Цилиндр</h3><div class="row"><label>R<input type="number" id="cyl_r"></label><label>h<input type="number" id="cyl_h"></label></div><button class="btn" onclick="run(calcCylinder, 'volOut')">V и S</button></div>
+      <div class="card"><h3>Конус</h3><div class="row"><label>R<input type="number" id="con_r"></label><label>h<input type="number" id="con_h"></label></div><button class="btn" onclick="run(calcCone, 'volOut')">V и S</button></div>
+      <div class="card"><h3>Шар</h3><div class="row"><label>R<input type="number" id="ball_r"></label></div><button class="btn" onclick="run(calcBall, 'volOut')">V и S</button></div>
+    </div>
+    <div style="position:relative; max-width:700px; margin: 20px auto;">
+      <pre class="output" id="volOut">Ответ...</pre>
     </div>
   </section>
 
@@ -114,7 +208,6 @@
     </div>
     <div style="position:relative; max-width:700px; margin: 20px auto;">
       <pre class="output" id="trigOut">Ответ...</pre>
-      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('trigOut')">📋 Копировать</button>
     </div>
   </section>
 
@@ -123,75 +216,53 @@
     <div class="grid-cards">
       <div class="card"><h3>Скорость: v = S/t</h3><div class="row"><label>S (путь)<input type="number" id="ph_s"></label><label>t (время)<input type="number" id="ph_t"></label></div><button class="btn" onclick="run(calcSpeed, 'phyOut')">Вычислить</button></div>
       <div class="card"><h3>Закон Ома</h3><div class="row"><label>U (В)<input type="number" id="phU"></label><label>I (А)<input type="number" id="phI"></label><label>R (Ом)<input type="number" id="phR"></label></div><button class="btn" onclick="run(ohmCalc, 'phyOut')">Найти неизвестное</button></div>
-      <div class="card"><h3>Соединение резисторов</h3>
-        <div class="row"><label>R₁<input type="number" id="res_r1"></label><label>R₂<input type="number" id="res_r2"></label></div>
-        <button class="btn" onclick="run(calcResistors, 'phyOut')">Найти общее R</button>
-      </div>
-      <div class="card"><h3>Перевод температуры</h3><div class="row"><label>Цельсий (°C)<input type="number" id="temp_c"></label></div><button class="btn" onclick="run(calcTemp, 'phyOut')">В Кельвины</button></div>
     </div>
     <div style="position:relative; max-width:700px; margin: 20px auto;">
       <pre class="output" id="phyOut">Ответ...</pre>
-      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('phyOut')">📋 Копировать</button>
     </div>
   </section>
 
   <!-- ХИМИЯ -->
   <section class="panel" id="chemistry">
     <div class="grid-cards">
-      <div class="card"><h3>Молярная масса</h3><div class="row"><label style="flex:1">Формула (H2SO4) <input type="text" id="chem_formula"></label></div><button class="btn" onclick="run(calcMolarMass, 'chemOut')">Рассчитать</button></div>
-      <div class="card"><h3>Балансировка реакции</h3><div class="row"><label style="flex:1">Уравнение (H2+O2=H2O) <input type="text" id="chem_balance" placeholder="H2+O2=H2O"></label></div><button class="btn" onclick="run(balanceReaction, 'chemOut')">Уравнять</button></div>
-      <div class="card" style="grid-column: 1 / -1;">
-        <h3>Таблица Менделеева (ключевые элементы)</h3>
-        <div style="display:flex; flex-wrap:wrap; gap:5px; font-size:0.8rem;">
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Водород">H (1)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Гелий">He (4)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Литий">Li (7)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Углерод">C (12)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Азот">N (14)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Кислород">O (16)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Натрий">Na (23)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Магний">Mg (24)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Алюминий">Al (27)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Сера">S (32)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Хлор">Cl (35.5)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Железо">Fe (56)</span>
-          <span style="background:var(--btn); padding:5px 10px; border-radius:8px;" title="Медь">Cu (64)</span>
-        </div>
-      </div>
+      <div class="card"><h3>Молярная масса</h3><div class="row"><label style="flex:1">Формула <input type="text" id="chem_formula"></label></div><button class="btn" onclick="run(calcMolarMass, 'chemOut')">Рассчитать</button></div>
+      <div class="card"><h3>Балансировка реакции</h3><div class="row"><label style="flex:1">Уравнение <input type="text" id="chem_balance"></label></div><button class="btn" onclick="run(balanceReaction, 'chemOut')">Уравнять</button></div>
     </div>
     <div style="position:relative; max-width:700px; margin: 20px auto;">
       <pre class="output" id="chemOut">Ответ...</pre>
-      <button class="copy-btn" style="position:absolute; top:10px; right:10px;" onclick="copyToClipboard('chemOut')">📋 Копировать</button>
     </div>
   </section>
 
   <!-- ГРАФИК -->
   <section class="panel" id="graph">
     <div class="card">
-      <h3>Построение графика y = f(x)</h3>
+      <h3>Интерактивный график y = f(x)</h3>
       <div class="row">
         <label style="flex:1">f(x) = <input type="text" id="fx" value="sin(x)"></label>
         <label>x от<input type="number" id="gx0" value="-10"></label>
         <label>до<input type="number" id="gx1" value="10"></label>
       </div>
-      <button class="btn" onclick="run(drawGraph, '')">Построить график</button>
-      <canvas id="canvas" width="900" height="450"></canvas>
+      <button class="btn" onclick="run(drawGraph, '')">Построить</button>
+      <div style="position:relative; margin-top:20px;">
+        <div id="graphTooltip" style="position:absolute; display:none; background:var(--panel); border:1px solid var(--accent); padding:5px 10px; border-radius:8px; font-family:Consolas; font-size:0.9rem; pointer-events:none; box-shadow:var(--shadow-sm); z-index:10;"></div>
+        <canvas id="canvas" width="900" height="450"></canvas>
+      </div>
     </div>
   </section>
 
   <!-- СПРАВОЧНИК -->
   <section class="panel" id="formulas">
     <div class="row" style="max-width: 600px; margin: 0 auto 20px;">
-      <label style="flex:1">🔍 Поиск по формулам <input type="text" id="formula_search" placeholder="Например: cos, процент, Ом" oninput="filterFormulas()"></label>
+      <label style="flex:1">🔍 Поиск по формулам <input type="text" id="formula_search" placeholder="Например: cos, Ом, процент" oninput="filterFormulas()"></label>
     </div>
     <div class="grid-cards" id="formula_grid"></div>
     <div id="noResults" style="display:none; text-align:center; padding:40px; font-size:1.2rem; color:var(--text-light);">
-      😔 По вашему запросу ничего не найдено.
+      😔 Ничего не найдено.
     </div>
   </section>
 </main>
 
-<footer>© MEGA Решатель — всё в одном месте</footer>
+<footer>© MEGA Решатель AI — всё в одном месте</footer>
 
 <script src="data.js"></script>
 <script src="script.js"></script>
