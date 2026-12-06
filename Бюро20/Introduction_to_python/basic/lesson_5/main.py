@@ -1,35 +1,35 @@
-import random
-
-
-count = 0
-for number in range(10):
-    player = int(input("Сделай ход - 1-камень, 2-ножницы, 3-бумага: "))
-    if player == 1:
-        print("Ваш ход - камень")
-    elif player == 2:
-        print("Ваш ход - ножницы")
-    elif player == 3:
-        print("Ваш ход - бумага")
+sekret_word = input("Введите слово для игры: ")
+print("\033[2J")
+win = False
+all_letters = []
+true_letters = []
+points = [0, 0, 0]
+counter = 0
+while not win:
+    letter = input(f"\n\nИгрок {counter + 1} введите букву: ")
+    if letter in all_letters:
+        print("Вы уже вводили эту букву")
     else:
-        print("Тут нет такой цифры")
-        
-    comp = random.randint(1, 3)
-    if comp == 1:
-        print("Ход компьютера - камень")
-    elif comp == 2:
-        print("Ход компьютера - ножницы")
-    elif comp == 3:
-        print("Ход компьютера - бумага")
-              
-    if player == comp:
-        print("Ничья!")
-    elif player == 1 and comp == 2 or \
-         player == 2 and comp == 3 or \
-         player == 3 and comp == 1:
-        print("Игрок победил!")
-        count = count + 1
-    else:
-        print("Компьютер победил!")
-    print("Мои победы:", count, "\n")
-    if count == 3:
-        break
+        all_letters.append(letter)
+        if letter in sekret_word:
+            true_letters.append(letter)
+            print(f"Вы угадали букву: {letter}")
+            points[counter] += 1
+        else:
+            print(f"Буквы {letter} нет в слове")
+        print(f"Ваши очки: {points[counter]}")
+    win = True
+    for symbol in sekret_word:
+        if symbol in true_letters:
+            print(symbol, end="")
+        else:
+            print("*", end="")
+            win = False
+    counter += 1
+    if counter == 3:
+        counter = 0
+print(f"""\nОчки игроков:
+Игрок 1: {points[0]}
+Игрок 2: {points[1]}
+Игрок 3: {points[2]}
+""")

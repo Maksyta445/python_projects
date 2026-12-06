@@ -1,0 +1,97 @@
+@import url('https://fonts.googleapis.com/css2?family=Stalinist+One&display=swap');
+
+html {
+    height: 100%;
+    width: 100%;
+}
+
+body {
+    font-family: 'Stalinist One', sans-serif;
+    color: black;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    height: inherit;
+    background-image: url(загруженное.jpg);
+    background-repeat: no-repeat;
+    background-size: cover;
+    animation: picture_shift 6s infinite linear alternate;
+}
+
+@keyframes picture_shift {
+    to {
+        background-position: 15% 50%;
+    }
+}
+
+h1 {
+    font-size: 36px;
+    font-weight: 600;
+    margin: 12px;
+}
+
+.card_block {
+    width: 30%;
+    padding: 50px 30px 44px;
+    border-radius: 1.25rem;
+    text-align: center;
+    background-color: #f0f0f0;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+}
+
+button {
+    width: 85%;
+    border: 0;
+    padding-right: 16px;
+    padding-left: 16px;
+    border-radius: 1.25rem;
+    font-size: 1rem;
+    font-weight: 800;
+    text-align: center;
+    line-height: 2px;
+    background-color: #5b1098;
+    color: #f9f9f9;
+    cursor: pointer;
+    height: 50px;
+    margin: auto;
+    margin-top: 20px;
+}
+button:hover {
+    background-color: #981086;
+    transition: all 0.375s;
+}
+
+input {
+    width: 80%;
+    height: 50px;
+    margin: auto;
+    border-radius: 1.25rem;
+    border: 2px #ebebeb;
+    font-size: 15px;
+    padding-right: 10px;
+    padding-left: 10px;
+    margin-bottom: 20px;
+}
+
+input:hover {
+    border: 2px #10449A;
+    transition: all 0.375s;
+}
+
+a {
+    color: #5b1098;
+    font-size: 0.9rem;
+    text-align: left;
+    text-decoration: none;
+    margin-left: 8%;
+}
+
+a:hover {
+    transition: all 0.375s;
+    color: #981086;
+}

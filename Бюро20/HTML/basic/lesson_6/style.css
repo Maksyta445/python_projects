@@ -1,0 +1,89 @@
+@import url('https://fonts.googleapis.com/css2?family=PT+Sans&display=swap');
+
+body {
+  background-color: #5175AD;
+}
+
+.main_header {
+  width: 80%;
+  height: 100%;
+  background-color: #39547f;
+  display: flex;
+  margin: auto;
+  padding: 20px;
+  font-family: "PT Sans", sans-serif;
+  color: #DAEAFF;
+  justify-content: space-between;
+}
+
+a {
+  text-decoration: none;
+  color: #DAEAFF;
+}
+
+h1 {
+  margin: 0;
+  margin-left: 20px;
+  font-size: 24px;
+}
+
+.menu {
+  font-size: 24px;
+  margin: 0;
+  padding: auto;
+}
+
+.main_content {
+  width: 80%;
+  height: 1500px;
+  background-color:  #466494;
+  margin: 0 auto;
+  border: 1px solid #466494;
+}
+
+.main_content>h2 {
+  margin: 20px;
+  color:  #DAEAFF;
+  font-size: 22px;
+}
+
+p {
+  color: #DAEAFF;
+  font-size: 18px;
+  text-align: left;
+  margin-left: 20px;
+}
+
+.main_information {
+  display: flex;
+  padding: 0 20px;
+  box-sizing: border-box;
+}
+
+.main_information>img {
+  width: 256px;
+  height: 256px;
+  margin-left: 30px;
+}
+
+.main_content>p  {
+  text-align: center;
+}
+
+.table {
+  margin: 0 auto;
+  width: 95%;
+  border: 2px solid #2e4468;
+}
+
+td, th {
+  color: #DAEAFF;
+  padding: 5px;
+  border: 2px solid #2e4468;
+  background-color: #5175AD;
+}
+
+th:nth-child(2) {
+  width: 60%;
+}
+
