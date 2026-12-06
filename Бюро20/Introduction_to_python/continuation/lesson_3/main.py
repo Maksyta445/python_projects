@@ -14,7 +14,6 @@ for num in range(5):
 
     inst = image.resize((1080, 1080))
     inst = inst.crop((10, 0, inst.width - 10, inst.height))
-    print(inst.size)
     inst.save(f"{file_path}/photo_inst.png", "png")
     
     fb = image.resize((1200, 628))
